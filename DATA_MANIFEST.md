@@ -76,3 +76,25 @@ cross-checked against `mt29_stage1_matched_yield_manifest.json` and match exactl
 so the on-disk data is byte-identical to what produced the frozen results
 (independent byte-identical re-run recorded 2026-07-01 in that manifest's
 `reproduction_note`).
+
+## 4. Inputs of `budget_rules/` (version 0.5.0)
+
+`budget_rules/analysis/run_analysis.py` reads one data root (`--data-root`) with the WBM summary of §2
+(`mt_stage0/data/2023-12-13-wbm-summary.csv.gz`), the four reference prediction files of §1
+(`mt_uip/`) and the 32 roster prediction files of `mt_uip_roster25/`, whose Figshare file ids, MD5 and
+SHA-256 values are listed in `results_expansion_2026-07-13/ROSTER25_DATA_MANIFEST.json`.
+`budget_rules/fetch_predictions.py` rebuilds these inputs from Matbench Discovery Figshare files and
+compares each one with the SHA-256 of the analysed copy (sources in `budget_rules/prediction_sources.json`):
+
+| Input | Figshare source | Rebuilt byte for byte |
+| --- | --- | --- |
+| WBM summary | file 64706751 of article 22715158 (`wbm/2023-12-13-wbm-summary.csv.gz`) | yes (same file) |
+| `chgnet_pred.csv` | file 51607268 of article 28187990, column `e_form_per_atom_chgnet` | yes |
+| `orb_pred.csv` | file 51607307 of article 28187990, column `e_form_per_atom_orb` | yes |
+| 32 roster files | file ids in `ROSTER25_DATA_MANIFEST.json` | yes |
+| `m3gnet_pred.csv`, `mace_pred.csv` | earlier Matbench Discovery release | no; see below |
+
+The reference files keep the row order of the WBM summary and CRLF line endings, and `-0.0` is written
+as `0.0`. The M3GNet and MACE files cover all 256,963 structures and differ from the current Figshare
+predictions of the same models (files 51607277 and 51607280 and their later copies), which lack 353 and
+38 structures and differ in value. They are identified by the SHA-256 values of §1.

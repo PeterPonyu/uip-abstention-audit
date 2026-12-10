@@ -1,0 +1,569 @@
+%aipnum4-2.bst 2019-01-14 (MD) hand-edited version of apsrev4-1.bst
+%Control: key (0)
+%Control: author (8) initials jnrlst
+%Control: editor formatted (1) identically to author
+%Control: production of article title (-1) disabled
+%Control: page (0) single
+%Control: year (1) truncated
+%Control: production of eprint (0) enabled
+\begin{thebibliography}{37}%
+\makeatletter
+\providecommand \@ifxundefined [1]{%
+ \@ifx{#1\undefined}
+}%
+\providecommand \@ifnum [1]{%
+ \ifnum #1\expandafter \@firstoftwo
+ \else \expandafter \@secondoftwo
+ \fi
+}%
+\providecommand \@ifx [1]{%
+ \ifx #1\expandafter \@firstoftwo
+ \else \expandafter \@secondoftwo
+ \fi
+}%
+\providecommand \natexlab [1]{#1}%
+\providecommand \enquote  [1]{``#1''}%
+\providecommand \bibnamefont  [1]{#1}%
+\providecommand \bibfnamefont [1]{#1}%
+\providecommand \citenamefont [1]{#1}%
+\providecommand \href@noop [0]{\@secondoftwo}%
+\providecommand \href [0]{\begingroup \@sanitize@url \@href}%
+\providecommand \@href[1]{\@@startlink{#1}\@@href}%
+\providecommand \@@href[1]{\endgroup#1\@@endlink}%
+\providecommand \@sanitize@url [0]{\catcode `\\12\catcode `\$12\catcode
+  `\&12\catcode `\#12\catcode `\^12\catcode `\_12\catcode `\%12\relax}%
+\providecommand \@@startlink[1]{}%
+\providecommand \@@endlink[0]{}%
+\providecommand \url  [0]{\begingroup\@sanitize@url \@url }%
+\providecommand \@url [1]{\endgroup\@href {#1}{\urlprefix }}%
+\providecommand \urlprefix  [0]{URL }%
+\providecommand \Eprint [0]{\href }%
+\providecommand \doibase [0]{https://doi.org/}%
+\providecommand \selectlanguage [0]{\@gobble}%
+\providecommand \bibinfo  [0]{\@secondoftwo}%
+\providecommand \bibfield  [0]{\@secondoftwo}%
+\providecommand \translation [1]{[#1]}%
+\providecommand \BibitemOpen [0]{}%
+\providecommand \bibitemStop [0]{}%
+\providecommand \bibitemNoStop [0]{.\EOS\space}%
+\providecommand \EOS [0]{\spacefactor3000\relax}%
+\providecommand \BibitemShut  [1]{\csname bibitem#1\endcsname}%
+\let\auto@bib@innerbib\@empty
+%</preamble>
+\bibitem [{\citenamefont {Riebesell}\ \emph {et~al.}(2025)\citenamefont
+  {Riebesell}, \citenamefont {Goodall}, \citenamefont {Benner}, \citenamefont
+  {Chiang}, \citenamefont {Deng}, \citenamefont {Ceder}, \citenamefont {Asta},
+  \citenamefont {Lee}, \citenamefont {Jain},\ and\ \citenamefont
+  {Persson}}]{riebesell2025}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.}~\bibnamefont
+  {Riebesell}}, \bibinfo {author} {\bibfnamefont {R.~E.~A.}\ \bibnamefont
+  {Goodall}}, \bibinfo {author} {\bibfnamefont {P.}~\bibnamefont {Benner}},
+  \bibinfo {author} {\bibfnamefont {Y.}~\bibnamefont {Chiang}}, \bibinfo
+  {author} {\bibfnamefont {B.}~\bibnamefont {Deng}}, \bibinfo {author}
+  {\bibfnamefont {G.}~\bibnamefont {Ceder}}, \bibinfo {author} {\bibfnamefont
+  {M.}~\bibnamefont {Asta}}, \bibinfo {author} {\bibfnamefont {A.~A.}\
+  \bibnamefont {Lee}}, \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Jain}},\ and\ \bibinfo {author} {\bibfnamefont {K.~A.}\ \bibnamefont
+  {Persson}},\ }\href {https://doi.org/10.1038/s42256-025-01055-1} {\bibfield
+  {journal} {\bibinfo  {journal} {Nature Machine Intelligence}\ }\textbf
+  {\bibinfo {volume} {7}},\ \bibinfo {pages} {836} (\bibinfo {year}
+  {2025})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Wang}, \citenamefont {Botti},\ and\ \citenamefont
+  {Marques}(2021)}]{wang2021}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {H.-C.}\ \bibnamefont
+  {Wang}}, \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont {Botti}},\ and\
+  \bibinfo {author} {\bibfnamefont {M.~A.~L.}\ \bibnamefont {Marques}},\ }\href
+  {https://doi.org/10.1038/s41524-020-00481-6} {\bibfield  {journal} {\bibinfo
+  {journal} {npj Computational Materials}\ }\textbf {\bibinfo {volume} {7}},\
+  \bibinfo {pages} {12} (\bibinfo {year} {2021})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Deng}\ \emph {et~al.}(2023)\citenamefont {Deng},
+  \citenamefont {Zhong}, \citenamefont {Jun}, \citenamefont {Riebesell},
+  \citenamefont {Han}, \citenamefont {Bartel},\ and\ \citenamefont
+  {Ceder}}]{deng2023}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {B.}~\bibnamefont
+  {Deng}}, \bibinfo {author} {\bibfnamefont {P.}~\bibnamefont {Zhong}},
+  \bibinfo {author} {\bibfnamefont {K.}~\bibnamefont {Jun}}, \bibinfo {author}
+  {\bibfnamefont {J.}~\bibnamefont {Riebesell}}, \bibinfo {author}
+  {\bibfnamefont {K.}~\bibnamefont {Han}}, \bibinfo {author} {\bibfnamefont
+  {C.~J.}\ \bibnamefont {Bartel}},\ and\ \bibinfo {author} {\bibfnamefont
+  {G.}~\bibnamefont {Ceder}},\ }\href
+  {https://doi.org/10.1038/s42256-023-00716-3} {\bibfield  {journal} {\bibinfo
+  {journal} {Nature Machine Intelligence}\ }\textbf {\bibinfo {volume} {5}},\
+  \bibinfo {pages} {1031} (\bibinfo {year} {2023})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Chen}\ and\ \citenamefont {Ong}(2022)}]{chen2022}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {C.}~\bibnamefont
+  {Chen}}\ and\ \bibinfo {author} {\bibfnamefont {S.~P.}\ \bibnamefont {Ong}},\
+  }\href {https://doi.org/10.1038/s43588-022-00349-3} {\bibfield  {journal}
+  {\bibinfo  {journal} {Nature Computational Science}\ }\textbf {\bibinfo
+  {volume} {2}},\ \bibinfo {pages} {718} (\bibinfo {year} {2022})}\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Batatia}\ \emph {et~al.}(2022)\citenamefont
+  {Batatia}, \citenamefont {Kov{\'a}cs}, \citenamefont {Simm}, \citenamefont
+  {Ortner},\ and\ \citenamefont {Cs{\'a}nyi}}]{batatia2022mace}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {I.}~\bibnamefont
+  {Batatia}}, \bibinfo {author} {\bibfnamefont {D.~P.}\ \bibnamefont
+  {Kov{\'a}cs}}, \bibinfo {author} {\bibfnamefont {G.~N.~C.}\ \bibnamefont
+  {Simm}}, \bibinfo {author} {\bibfnamefont {C.}~\bibnamefont {Ortner}},\ and\
+  \bibinfo {author} {\bibfnamefont {G.}~\bibnamefont {Cs{\'a}nyi}},\ }in\
+  \href@noop {} {\emph {\bibinfo {booktitle} {Advances in Neural Information
+  Processing Systems 35 (NeurIPS)}}}\ (\bibinfo {year} {2022})\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Neumann}\ \emph {et~al.}(2024)\citenamefont
+  {Neumann}, \citenamefont {Gin}, \citenamefont {Rhodes}, \citenamefont
+  {Bennett}, \citenamefont {Li}, \citenamefont {Choubisa}, \citenamefont
+  {Hussey},\ and\ \citenamefont {Godwin}}]{neumann2024}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Neumann}}, \bibinfo {author} {\bibfnamefont {J.}~\bibnamefont {Gin}},
+  \bibinfo {author} {\bibfnamefont {B.}~\bibnamefont {Rhodes}}, \bibinfo
+  {author} {\bibfnamefont {S.}~\bibnamefont {Bennett}}, \bibinfo {author}
+  {\bibfnamefont {Z.}~\bibnamefont {Li}}, \bibinfo {author} {\bibfnamefont
+  {H.}~\bibnamefont {Choubisa}}, \bibinfo {author} {\bibfnamefont
+  {A.}~\bibnamefont {Hussey}},\ and\ \bibinfo {author} {\bibfnamefont
+  {J.}~\bibnamefont {Godwin}},\ }\href@noop {} {\enquote {\bibinfo {title}
+  {{Orb}: A fast, scalable neural network potential},}\ }\bibinfo
+  {howpublished} {arXiv:2410.22570} (\bibinfo {year} {2024})\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Basu}\ and\ \citenamefont
+  {Chakraborty}(2026)}]{pcm2026}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Basu}}\ and\ \bibinfo {author} {\bibfnamefont {P.}~\bibnamefont
+  {Chakraborty}},\ }\href@noop {} {\enquote {\bibinfo {title} {{Proof-Carrying
+  Materials}: Falsifiable safety certificates for machine-learned interatomic
+  potentials},}\ }\bibinfo {howpublished} {arXiv:2603.12183 (v2)} (\bibinfo
+  {year} {2026})\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Benjamini}\ and\ \citenamefont
+  {Hochberg}(1995)}]{benjamini1995fdr}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {Y.}~\bibnamefont
+  {Benjamini}}\ and\ \bibinfo {author} {\bibfnamefont {Y.}~\bibnamefont
+  {Hochberg}},\ }\href {https://doi.org/10.1111/j.2517-6161.1995.tb02031.x}
+  {\bibfield  {journal} {\bibinfo  {journal} {Journal of the Royal Statistical
+  Society: Series B (Methodological)}\ }\textbf {\bibinfo {volume} {57}},\
+  \bibinfo {pages} {289} (\bibinfo {year} {1995})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Holm}(1979)}]{holm1979}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
+  {Holm}},\ }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal}
+  {Scandinavian Journal of Statistics}\ }\textbf {\bibinfo {volume} {6}},\
+  \bibinfo {pages} {65} (\bibinfo {year} {1979})},\ \bibinfo {note} {jSTOR
+  4615733; no resolvable DOI is registered for this article}\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Wang}\ \emph {et~al.}(2021)\citenamefont {Wang},
+  \citenamefont {Kingsbury}, \citenamefont {McDermott}, \citenamefont {Horton},
+  \citenamefont {Jain}, \citenamefont {Ong}, \citenamefont {Dwaraknath},\ and\
+  \citenamefont {Persson}}]{wang2021mp2020}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Wang}}, \bibinfo {author} {\bibfnamefont {R.}~\bibnamefont {Kingsbury}},
+  \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {McDermott}}, \bibinfo
+  {author} {\bibfnamefont {M.}~\bibnamefont {Horton}}, \bibinfo {author}
+  {\bibfnamefont {A.}~\bibnamefont {Jain}}, \bibinfo {author} {\bibfnamefont
+  {S.~P.}\ \bibnamefont {Ong}}, \bibinfo {author} {\bibfnamefont
+  {S.}~\bibnamefont {Dwaraknath}},\ and\ \bibinfo {author} {\bibfnamefont
+  {K.~A.}\ \bibnamefont {Persson}},\ }\href
+  {https://doi.org/10.1038/s41598-021-94550-5} {\bibfield  {journal} {\bibinfo
+  {journal} {Scientific Reports}\ }\textbf {\bibinfo {volume} {11}},\ \bibinfo
+  {pages} {15496} (\bibinfo {year} {2021})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Deng}\ \emph {et~al.}(2025)\citenamefont {Deng},
+  \citenamefont {Choi}, \citenamefont {Zhong}, \citenamefont {Riebesell},
+  \citenamefont {Anand}, \citenamefont {Li}, \citenamefont {Jun}, \citenamefont
+  {Persson},\ and\ \citenamefont {Ceder}}]{deng2025softening}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {B.}~\bibnamefont
+  {Deng}}, \bibinfo {author} {\bibfnamefont {Y.}~\bibnamefont {Choi}}, \bibinfo
+  {author} {\bibfnamefont {P.}~\bibnamefont {Zhong}}, \bibinfo {author}
+  {\bibfnamefont {J.}~\bibnamefont {Riebesell}}, \bibinfo {author}
+  {\bibfnamefont {S.}~\bibnamefont {Anand}}, \bibinfo {author} {\bibfnamefont
+  {Z.}~\bibnamefont {Li}}, \bibinfo {author} {\bibfnamefont {K.}~\bibnamefont
+  {Jun}}, \bibinfo {author} {\bibfnamefont {K.~A.}\ \bibnamefont {Persson}},\
+  and\ \bibinfo {author} {\bibfnamefont {G.}~\bibnamefont {Ceder}},\ }\href
+  {https://doi.org/10.1038/s41524-024-01500-6} {\bibfield  {journal} {\bibinfo
+  {journal} {npj Computational Materials}\ }\textbf {\bibinfo {volume} {11}},\
+  \bibinfo {pages} {9} (\bibinfo {year} {2025})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Yu}\ \emph {et~al.}(2024)\citenamefont {Yu},
+  \citenamefont {Giantomassi}, \citenamefont {Materzanini}, \citenamefont
+  {Wang},\ and\ \citenamefont {Rignanese}}]{yu2024assessment}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {H.}~\bibnamefont
+  {Yu}}, \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Giantomassi}},
+  \bibinfo {author} {\bibfnamefont {G.}~\bibnamefont {Materzanini}}, \bibinfo
+  {author} {\bibfnamefont {J.}~\bibnamefont {Wang}},\ and\ \bibinfo {author}
+  {\bibfnamefont {G.-M.}\ \bibnamefont {Rignanese}},\ }\href
+  {https://doi.org/10.1002/mgea.58} {\bibfield  {journal} {\bibinfo  {journal}
+  {Materials Genome Engineering Advances}\ }\textbf {\bibinfo {volume} {2}},\
+  \bibinfo {pages} {e58} (\bibinfo {year} {2024})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Wang}, \citenamefont {Maxisch},\ and\ \citenamefont
+  {Ceder}(2006)}]{wang2006oxidation}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {L.}~\bibnamefont
+  {Wang}}, \bibinfo {author} {\bibfnamefont {T.}~\bibnamefont {Maxisch}},\ and\
+  \bibinfo {author} {\bibfnamefont {G.}~\bibnamefont {Ceder}},\ }\href
+  {https://doi.org/10.1103/PhysRevB.73.195107} {\bibfield  {journal} {\bibinfo
+  {journal} {Physical Review B}\ }\textbf {\bibinfo {volume} {73}},\ \bibinfo
+  {pages} {195107} (\bibinfo {year} {2006})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Jain}\ \emph {et~al.}(2011)\citenamefont {Jain},
+  \citenamefont {Hautier}, \citenamefont {Ong}, \citenamefont {Moore},
+  \citenamefont {Fischer}, \citenamefont {Persson},\ and\ \citenamefont
+  {Ceder}}]{jain2011formation}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Jain}}, \bibinfo {author} {\bibfnamefont {G.}~\bibnamefont {Hautier}},
+  \bibinfo {author} {\bibfnamefont {S.~P.}\ \bibnamefont {Ong}}, \bibinfo
+  {author} {\bibfnamefont {C.~J.}\ \bibnamefont {Moore}}, \bibinfo {author}
+  {\bibfnamefont {C.~C.}\ \bibnamefont {Fischer}}, \bibinfo {author}
+  {\bibfnamefont {K.~A.}\ \bibnamefont {Persson}},\ and\ \bibinfo {author}
+  {\bibfnamefont {G.}~\bibnamefont {Ceder}},\ }\href
+  {https://doi.org/10.1103/PhysRevB.84.045115} {\bibfield  {journal} {\bibinfo
+  {journal} {Physical Review B}\ }\textbf {\bibinfo {volume} {84}},\ \bibinfo
+  {pages} {045115} (\bibinfo {year} {2011})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Beck}\ \emph {et~al.}(2025)\citenamefont {Beck},
+  \citenamefont {Simko}, \citenamefont {Schaaf}, \citenamefont {Marsalek},\
+  and\ \citenamefont {Schran}}]{beck2025}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {H.}~\bibnamefont
+  {Beck}}, \bibinfo {author} {\bibfnamefont {P.}~\bibnamefont {Simko}},
+  \bibinfo {author} {\bibfnamefont {L.~L.}\ \bibnamefont {Schaaf}}, \bibinfo
+  {author} {\bibfnamefont {O.}~\bibnamefont {Marsalek}},\ and\ \bibinfo
+  {author} {\bibfnamefont {C.}~\bibnamefont {Schran}},\ }\href
+  {https://doi.org/10.1063/5.0302097} {\bibfield  {journal} {\bibinfo
+  {journal} {The Journal of Chemical Physics}\ }\textbf {\bibinfo {volume}
+  {163}},\ \bibinfo {pages} {234103} (\bibinfo {year} {2025})},\ \bibinfo
+  {note} {arXiv:2508.09907}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Ho}, \citenamefont {Ortner},\ and\ \citenamefont
+  {Wang}(2026)}]{ho2026flexcalib}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {C.~H.}\ \bibnamefont
+  {Ho}}, \bibinfo {author} {\bibfnamefont {C.}~\bibnamefont {Ortner}},\ and\
+  \bibinfo {author} {\bibfnamefont {Y.}~\bibnamefont {Wang}},\ }\href
+  {https://doi.org/10.1038/s41524-026-02080-3} {\bibfield  {journal} {\bibinfo
+  {journal} {npj Computational Materials}\ } (\bibinfo {year} {2026}),\
+  10.1038/s41524-026-02080-3},\ \bibinfo {note} {arXiv:2510.00721}\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Perez}\ \emph {et~al.}(2025)\citenamefont {Perez},
+  \citenamefont {Subramanyam}, \citenamefont {Maliyov},\ and\ \citenamefont
+  {Swinburne}}]{perez2025uqmisspec}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {D.}~\bibnamefont
+  {Perez}}, \bibinfo {author} {\bibfnamefont {A.~P.~A.}\ \bibnamefont
+  {Subramanyam}}, \bibinfo {author} {\bibfnamefont {I.}~\bibnamefont
+  {Maliyov}},\ and\ \bibinfo {author} {\bibfnamefont {T.~D.}\ \bibnamefont
+  {Swinburne}},\ }\href {https://doi.org/10.1038/s41524-025-01758-4} {\bibfield
+   {journal} {\bibinfo  {journal} {npj Computational Materials}\ } (\bibinfo
+  {year} {2025}),\ 10.1038/s41524-025-01758-4},\ \bibinfo {note}
+  {arXiv:2502.07104}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Mehdi}, \citenamefont {Cho},\ and\ \citenamefont
+  {Isayev}(2026)}]{probe2026}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
+  {Mehdi}}, \bibinfo {author} {\bibfnamefont {I.}~\bibnamefont {Cho}},\ and\
+  \bibinfo {author} {\bibfnamefont {O.}~\bibnamefont {Isayev}},\ }\href@noop {}
+  {\enquote {\bibinfo {title} {Knowing when to trust machine-learned
+  interatomic potentials},}\ }\bibinfo {howpublished} {arXiv:2605.00640}
+  (\bibinfo {year} {2026})\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Yu}(2026)}]{yu2026uaal}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {X.}~\bibnamefont
+  {Yu}},\ }\href {https://doi.org/10.1039/D6DD00153J} {\bibfield  {journal}
+  {\bibinfo  {journal} {Digital Discovery}\ }\textbf {\bibinfo {volume} {5}},\
+  \bibinfo {pages} {2342} (\bibinfo {year} {2026})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Persaud}, \citenamefont {Ward},\ and\ \citenamefont
+  {Hattrick-Simpers}(2024)}]{persaud2024reproducibility}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {D.}~\bibnamefont
+  {Persaud}}, \bibinfo {author} {\bibfnamefont {L.}~\bibnamefont {Ward}},\ and\
+  \bibinfo {author} {\bibfnamefont {J.}~\bibnamefont {Hattrick-Simpers}},\
+  }\href {https://doi.org/10.1039/D3DD00199G} {\bibfield  {journal} {\bibinfo
+  {journal} {Digital Discovery}\ }\textbf {\bibinfo {volume} {3}},\ \bibinfo
+  {pages} {281} (\bibinfo {year} {2024})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Ottomano}\ \emph {et~al.}(2024)\citenamefont
+  {Ottomano}, \citenamefont {De~Felice}, \citenamefont {Gusev},\ and\
+  \citenamefont {Sparks}}]{ottomano2024aggregation}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {F.}~\bibnamefont
+  {Ottomano}}, \bibinfo {author} {\bibfnamefont {G.}~\bibnamefont {De~Felice}},
+  \bibinfo {author} {\bibfnamefont {V.~V.}\ \bibnamefont {Gusev}},\ and\
+  \bibinfo {author} {\bibfnamefont {T.~D.}\ \bibnamefont {Sparks}},\ }\href
+  {https://doi.org/10.1039/D3DD00207A} {\bibfield  {journal} {\bibinfo
+  {journal} {Digital Discovery}\ }\textbf {\bibinfo {volume} {3}},\ \bibinfo
+  {pages} {337} (\bibinfo {year} {2024})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Witman}\ and\ \citenamefont
+  {Schindler}(2025)}]{witman2025matfold}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.~D.}\ \bibnamefont
+  {Witman}}\ and\ \bibinfo {author} {\bibfnamefont {P.}~\bibnamefont
+  {Schindler}},\ }\href {https://doi.org/10.1039/D4DD00250D} {\bibfield
+  {journal} {\bibinfo  {journal} {Digital Discovery}\ }\textbf {\bibinfo
+  {volume} {4}},\ \bibinfo {pages} {625} (\bibinfo {year} {2025})}\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Grasselli}\ \emph {et~al.}(2025)\citenamefont
+  {Grasselli}, \citenamefont {Chong}, \citenamefont {Kapil}, \citenamefont
+  {Bonfanti},\ and\ \citenamefont {Rossi}}]{grasselli2025uncertainty}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {F.}~\bibnamefont
+  {Grasselli}}, \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont {Chong}},
+  \bibinfo {author} {\bibfnamefont {V.}~\bibnamefont {Kapil}}, \bibinfo
+  {author} {\bibfnamefont {S.}~\bibnamefont {Bonfanti}},\ and\ \bibinfo
+  {author} {\bibfnamefont {K.}~\bibnamefont {Rossi}},\ }\href
+  {https://doi.org/10.1039/D5DD00102A} {\bibfield  {journal} {\bibinfo
+  {journal} {Digital Discovery}\ } (\bibinfo {year} {2025}),\
+  10.1039/D5DD00102A},\ \bibinfo {note} {arXiv:2503.09196}\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Jiang}\ \emph {et~al.}(2024)\citenamefont {Jiang},
+  \citenamefont {Qin}, \citenamefont {Van~Lehn}, \citenamefont {Balaprakash},\
+  and\ \citenamefont {Zavala}}]{jiang2024autognnuq}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
+  {Jiang}}, \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont {Qin}}, \bibinfo
+  {author} {\bibfnamefont {R.~C.}\ \bibnamefont {Van~Lehn}}, \bibinfo {author}
+  {\bibfnamefont {P.}~\bibnamefont {Balaprakash}},\ and\ \bibinfo {author}
+  {\bibfnamefont {V.~M.}\ \bibnamefont {Zavala}},\ }\href
+  {https://doi.org/10.1039/D4DD00088A} {\bibfield  {journal} {\bibinfo
+  {journal} {Digital Discovery}\ }\textbf {\bibinfo {volume} {3}},\ \bibinfo
+  {pages} {1534} (\bibinfo {year} {2024})},\ \bibinfo {note} {arXiv:2307.10438;
+  AutoGNNUQ}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Batatia}\ \emph {et~al.}(2025)\citenamefont
+  {Batatia}, \citenamefont {Benner}, \citenamefont {Chiang}, \citenamefont
+  {Elena}, \citenamefont {Kov{\'a}cs}, \citenamefont {Riebesell} \emph
+  {et~al.}}]{batatia2024macemp0}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {I.}~\bibnamefont
+  {Batatia}}, \bibinfo {author} {\bibfnamefont {P.}~\bibnamefont {Benner}},
+  \bibinfo {author} {\bibfnamefont {Y.}~\bibnamefont {Chiang}}, \bibinfo
+  {author} {\bibfnamefont {A.~M.}\ \bibnamefont {Elena}}, \bibinfo {author}
+  {\bibfnamefont {D.~P.}\ \bibnamefont {Kov{\'a}cs}}, \bibinfo {author}
+  {\bibfnamefont {J.}~\bibnamefont {Riebesell}}, \emph {et~al.},\ }\href
+  {https://doi.org/10.1063/5.0297006} {\bibfield  {journal} {\bibinfo
+  {journal} {The Journal of Chemical Physics}\ }\textbf {\bibinfo {volume}
+  {163}},\ \bibinfo {pages} {184110} (\bibinfo {year} {2025})},\ \bibinfo
+  {note} {mACE-MP-0 foundation MLIP},\ \Eprint
+  {https://arxiv.org/abs/2401.00096} {arXiv:2401.00096 [physics.chem-ph]}
+  \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Batzner}\ \emph {et~al.}(2022)\citenamefont
+  {Batzner}, \citenamefont {Musaelian}, \citenamefont {Sun}, \citenamefont
+  {Geiger}, \citenamefont {Mailoa}, \citenamefont {Kornbluth}, \citenamefont
+  {Molinari}, \citenamefont {Smidt},\ and\ \citenamefont
+  {Kozinsky}}]{nequip2022}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
+  {Batzner}}, \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont {Musaelian}},
+  \bibinfo {author} {\bibfnamefont {L.}~\bibnamefont {Sun}}, \bibinfo {author}
+  {\bibfnamefont {M.}~\bibnamefont {Geiger}}, \bibinfo {author} {\bibfnamefont
+  {J.~P.}\ \bibnamefont {Mailoa}}, \bibinfo {author} {\bibfnamefont
+  {M.}~\bibnamefont {Kornbluth}}, \bibinfo {author} {\bibfnamefont
+  {N.}~\bibnamefont {Molinari}}, \bibinfo {author} {\bibfnamefont {T.~E.}\
+  \bibnamefont {Smidt}},\ and\ \bibinfo {author} {\bibfnamefont
+  {B.}~\bibnamefont {Kozinsky}},\ }\href
+  {https://doi.org/10.1038/s41467-022-29939-5} {\bibfield  {journal} {\bibinfo
+  {journal} {Nature Communications}\ }\textbf {\bibinfo {volume} {13}},\
+  \bibinfo {pages} {2453} (\bibinfo {year} {2022})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Musaelian}\ \emph {et~al.}(2023)\citenamefont
+  {Musaelian}, \citenamefont {Batzner}, \citenamefont {Johansson},
+  \citenamefont {Sun}, \citenamefont {Owen}, \citenamefont {Kornbluth},\ and\
+  \citenamefont {Kozinsky}}]{allegro2023}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Musaelian}}, \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont {Batzner}},
+  \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont {Johansson}}, \bibinfo
+  {author} {\bibfnamefont {L.}~\bibnamefont {Sun}}, \bibinfo {author}
+  {\bibfnamefont {C.~J.}\ \bibnamefont {Owen}}, \bibinfo {author}
+  {\bibfnamefont {M.}~\bibnamefont {Kornbluth}},\ and\ \bibinfo {author}
+  {\bibfnamefont {B.}~\bibnamefont {Kozinsky}},\ }\href
+  {https://doi.org/10.1038/s41467-023-36329-y} {\bibfield  {journal} {\bibinfo
+  {journal} {Nature Communications}\ }\textbf {\bibinfo {volume} {14}},\
+  \bibinfo {pages} {579} (\bibinfo {year} {2023})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Liao}\ \emph {et~al.}(2024)\citenamefont {Liao},
+  \citenamefont {Wood}, \citenamefont {Das},\ and\ \citenamefont
+  {Smidt}}]{liao2024equiformerv2}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {Y.-L.}\ \bibnamefont
+  {Liao}}, \bibinfo {author} {\bibfnamefont {B.}~\bibnamefont {Wood}}, \bibinfo
+  {author} {\bibfnamefont {A.}~\bibnamefont {Das}},\ and\ \bibinfo {author}
+  {\bibfnamefont {T.}~\bibnamefont {Smidt}},\ }\href@noop {} {\enquote
+  {\bibinfo {title} {{EquiformerV2}: Improved equivariant transformer for
+  scaling to higher-degree representations},}\ }\bibinfo {howpublished}
+  {arXiv:2306.12059; published as a conference paper at ICLR 2024} (\bibinfo
+  {year} {2024})\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Bochkarev}, \citenamefont {Lysogorskiy},\ and\
+  \citenamefont {Drautz}(2024)}]{grace2024}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Bochkarev}}, \bibinfo {author} {\bibfnamefont {Y.}~\bibnamefont
+  {Lysogorskiy}},\ and\ \bibinfo {author} {\bibfnamefont {R.}~\bibnamefont
+  {Drautz}},\ }\href {https://doi.org/10.1103/PhysRevX.14.021036} {\bibfield
+  {journal} {\bibinfo  {journal} {Physical Review X}\ }\textbf {\bibinfo
+  {volume} {14}},\ \bibinfo {pages} {021036} (\bibinfo {year}
+  {2024})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Zhang}\ \emph {et~al.}(2024)\citenamefont {Zhang},
+  \citenamefont {Liu}, \citenamefont {Zhang}, \citenamefont {Zhang},
+  \citenamefont {Cai}, \citenamefont {Bi}, \citenamefont {Du}, \citenamefont
+  {Qin}, \citenamefont {Peng}, \citenamefont {Huang}, \citenamefont {Li},
+  \citenamefont {Shan}, \citenamefont {Zeng}, \citenamefont {Zhang},
+  \citenamefont {Liu}, \citenamefont {Li}, \citenamefont {Chang}, \citenamefont
+  {Wang}, \citenamefont {Zhou}, \citenamefont {Liu}, \citenamefont {Luo},
+  \citenamefont {Wang}, \citenamefont {Jiang}, \citenamefont {Wu},
+  \citenamefont {Yang}, \citenamefont {Yang}, \citenamefont {Yang},
+  \citenamefont {Gong}, \citenamefont {Zhang}, \citenamefont {Shi},
+  \citenamefont {Dai}, \citenamefont {York}, \citenamefont {Liu}, \citenamefont
+  {Zhu}, \citenamefont {Zhong}, \citenamefont {Lv}, \citenamefont {Cheng},
+  \citenamefont {Jia}, \citenamefont {Chen}, \citenamefont {Ke}, \citenamefont
+  {E}, \citenamefont {Zhang},\ and\ \citenamefont {Wang}}]{zhang2024dpa2}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {D.}~\bibnamefont
+  {Zhang}}, \bibinfo {author} {\bibfnamefont {X.}~\bibnamefont {Liu}}, \bibinfo
+  {author} {\bibfnamefont {X.}~\bibnamefont {Zhang}}, \bibinfo {author}
+  {\bibfnamefont {C.}~\bibnamefont {Zhang}}, \bibinfo {author} {\bibfnamefont
+  {C.}~\bibnamefont {Cai}}, \bibinfo {author} {\bibfnamefont {H.}~\bibnamefont
+  {Bi}}, \bibinfo {author} {\bibfnamefont {Y.}~\bibnamefont {Du}}, \bibinfo
+  {author} {\bibfnamefont {X.}~\bibnamefont {Qin}}, \bibinfo {author}
+  {\bibfnamefont {A.}~\bibnamefont {Peng}}, \bibinfo {author} {\bibfnamefont
+  {J.}~\bibnamefont {Huang}}, \bibinfo {author} {\bibfnamefont
+  {B.}~\bibnamefont {Li}}, \bibinfo {author} {\bibfnamefont {Y.}~\bibnamefont
+  {Shan}}, \bibinfo {author} {\bibfnamefont {J.}~\bibnamefont {Zeng}}, \bibinfo
+  {author} {\bibfnamefont {Y.}~\bibnamefont {Zhang}}, \bibinfo {author}
+  {\bibfnamefont {S.}~\bibnamefont {Liu}}, \bibinfo {author} {\bibfnamefont
+  {Y.}~\bibnamefont {Li}}, \bibinfo {author} {\bibfnamefont {J.}~\bibnamefont
+  {Chang}}, \bibinfo {author} {\bibfnamefont {X.}~\bibnamefont {Wang}},
+  \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont {Zhou}}, \bibinfo {author}
+  {\bibfnamefont {J.}~\bibnamefont {Liu}}, \bibinfo {author} {\bibfnamefont
+  {X.}~\bibnamefont {Luo}}, \bibinfo {author} {\bibfnamefont {Z.}~\bibnamefont
+  {Wang}}, \bibinfo {author} {\bibfnamefont {W.}~\bibnamefont {Jiang}},
+  \bibinfo {author} {\bibfnamefont {J.}~\bibnamefont {Wu}}, \bibinfo {author}
+  {\bibfnamefont {Y.}~\bibnamefont {Yang}}, \bibinfo {author} {\bibfnamefont
+  {J.}~\bibnamefont {Yang}}, \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Yang}}, \bibinfo {author} {\bibfnamefont {F.-Q.}\ \bibnamefont {Gong}},
+  \bibinfo {author} {\bibfnamefont {L.}~\bibnamefont {Zhang}}, \bibinfo
+  {author} {\bibfnamefont {M.}~\bibnamefont {Shi}}, \bibinfo {author}
+  {\bibfnamefont {F.-Z.}\ \bibnamefont {Dai}}, \bibinfo {author} {\bibfnamefont
+  {D.~M.}\ \bibnamefont {York}}, \bibinfo {author} {\bibfnamefont
+  {S.}~\bibnamefont {Liu}}, \bibinfo {author} {\bibfnamefont {T.}~\bibnamefont
+  {Zhu}}, \bibinfo {author} {\bibfnamefont {Z.}~\bibnamefont {Zhong}}, \bibinfo
+  {author} {\bibfnamefont {J.}~\bibnamefont {Lv}}, \bibinfo {author}
+  {\bibfnamefont {J.}~\bibnamefont {Cheng}}, \bibinfo {author} {\bibfnamefont
+  {W.}~\bibnamefont {Jia}}, \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Chen}}, \bibinfo {author} {\bibfnamefont {G.}~\bibnamefont {Ke}}, \bibinfo
+  {author} {\bibfnamefont {W.}~\bibnamefont {E}}, \bibinfo {author}
+  {\bibfnamefont {L.}~\bibnamefont {Zhang}},\ and\ \bibinfo {author}
+  {\bibfnamefont {H.}~\bibnamefont {Wang}},\ }\href
+  {https://doi.org/10.1038/s41524-024-01493-2} {\bibfield  {journal} {\bibinfo
+  {journal} {npj Computational Materials}\ }\textbf {\bibinfo {volume} {10}},\
+  \bibinfo {pages} {293} (\bibinfo {year} {2024})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Zhang}\ \emph {et~al.}(2025)\citenamefont {Zhang},
+  \citenamefont {Peng}, \citenamefont {Cai}, \citenamefont {Li}, \citenamefont
+  {Zhou}, \citenamefont {Zeng}, \citenamefont {Guo}, \citenamefont {Zhang},
+  \citenamefont {Li}, \citenamefont {Jiang}, \citenamefont {Zhu}, \citenamefont
+  {Jia}, \citenamefont {Zhang},\ and\ \citenamefont {Wang}}]{zhang2025dpa3}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {D.}~\bibnamefont
+  {Zhang}}, \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont {Peng}},
+  \bibinfo {author} {\bibfnamefont {C.}~\bibnamefont {Cai}}, \bibinfo {author}
+  {\bibfnamefont {W.}~\bibnamefont {Li}}, \bibinfo {author} {\bibfnamefont
+  {Y.}~\bibnamefont {Zhou}}, \bibinfo {author} {\bibfnamefont {J.}~\bibnamefont
+  {Zeng}}, \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Guo}}, \bibinfo
+  {author} {\bibfnamefont {C.}~\bibnamefont {Zhang}}, \bibinfo {author}
+  {\bibfnamefont {B.}~\bibnamefont {Li}}, \bibinfo {author} {\bibfnamefont
+  {H.}~\bibnamefont {Jiang}}, \bibinfo {author} {\bibfnamefont
+  {T.}~\bibnamefont {Zhu}}, \bibinfo {author} {\bibfnamefont {W.}~\bibnamefont
+  {Jia}}, \bibinfo {author} {\bibfnamefont {L.}~\bibnamefont {Zhang}},\ and\
+  \bibinfo {author} {\bibfnamefont {H.}~\bibnamefont {Wang}},\ }\href@noop {}
+  {\enquote {\bibinfo {title} {A graph neural network for the era of large
+  atomistic models},}\ }\bibinfo {howpublished} {arXiv:2506.01686} (\bibinfo
+  {year} {2025})\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Fu}\ \emph {et~al.}(2025)\citenamefont {Fu},
+  \citenamefont {Wood}, \citenamefont {Barroso-Luque}, \citenamefont {Levine},
+  \citenamefont {Gao}, \citenamefont {Dzamba},\ and\ \citenamefont
+  {Zitnick}}]{fu2025esen}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {X.}~\bibnamefont
+  {Fu}}, \bibinfo {author} {\bibfnamefont {B.~M.}\ \bibnamefont {Wood}},
+  \bibinfo {author} {\bibfnamefont {L.}~\bibnamefont {Barroso-Luque}}, \bibinfo
+  {author} {\bibfnamefont {D.~S.}\ \bibnamefont {Levine}}, \bibinfo {author}
+  {\bibfnamefont {M.}~\bibnamefont {Gao}}, \bibinfo {author} {\bibfnamefont
+  {M.}~\bibnamefont {Dzamba}},\ and\ \bibinfo {author} {\bibfnamefont {C.~L.}\
+  \bibnamefont {Zitnick}},\ }in\ \href@noop {} {\emph {\bibinfo {booktitle}
+  {Proceedings of the 42nd International Conference on Machine Learning
+  (ICML)}}},\ \bibinfo {series} {Proceedings of Machine Learning Research},
+  Vol.\ \bibinfo {volume} {267}\ (\bibinfo {year} {2025})\ pp.\ \bibinfo
+  {pages} {17875--17893},\ \bibinfo {note} {arXiv:2502.12147; eSEN}\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Yin}\ \emph {et~al.}(2025)\citenamefont {Yin},
+  \citenamefont {Wang}, \citenamefont {Du} \emph {et~al.}}]{yin2025alphanet}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {B.}~\bibnamefont
+  {Yin}}, \bibinfo {author} {\bibfnamefont {J.}~\bibnamefont {Wang}}, \bibinfo
+  {author} {\bibfnamefont {W.}~\bibnamefont {Du}}, \emph {et~al.},\ }\href
+  {https://doi.org/10.1038/s41524-025-01817-w} {\bibfield  {journal} {\bibinfo
+  {journal} {npj Computational Materials}\ }\textbf {\bibinfo {volume} {11}},\
+  \bibinfo {pages} {332} (\bibinfo {year} {2025})},\ \bibinfo {note}
+  {arXiv:2501.07155}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Yang}\ \emph {et~al.}(2024)\citenamefont {Yang},
+  \citenamefont {Hu}, \citenamefont {Zhou}, \citenamefont {Liu}, \citenamefont
+  {Shi}, \citenamefont {Li}, \citenamefont {Li}, \citenamefont {Chen},
+  \citenamefont {Chen}, \citenamefont {Zeni}, \citenamefont {Horton},
+  \citenamefont {Pinsler}, \citenamefont {Fowler}, \citenamefont {Z{\"u}gner},
+  \citenamefont {Xie}, \citenamefont {Smith}, \citenamefont {Sun},
+  \citenamefont {Wang}, \citenamefont {Kong}, \citenamefont {Liu},
+  \citenamefont {Hao},\ and\ \citenamefont {Lu}}]{yang2024mattersim}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {H.}~\bibnamefont
+  {Yang}}, \bibinfo {author} {\bibfnamefont {C.}~\bibnamefont {Hu}}, \bibinfo
+  {author} {\bibfnamefont {Y.}~\bibnamefont {Zhou}}, \bibinfo {author}
+  {\bibfnamefont {X.}~\bibnamefont {Liu}}, \bibinfo {author} {\bibfnamefont
+  {Y.}~\bibnamefont {Shi}}, \bibinfo {author} {\bibfnamefont {J.}~\bibnamefont
+  {Li}}, \bibinfo {author} {\bibfnamefont {G.}~\bibnamefont {Li}}, \bibinfo
+  {author} {\bibfnamefont {Z.}~\bibnamefont {Chen}}, \bibinfo {author}
+  {\bibfnamefont {S.}~\bibnamefont {Chen}}, \bibinfo {author} {\bibfnamefont
+  {C.}~\bibnamefont {Zeni}}, \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Horton}}, \bibinfo {author} {\bibfnamefont {R.}~\bibnamefont {Pinsler}},
+  \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont {Fowler}}, \bibinfo
+  {author} {\bibfnamefont {D.}~\bibnamefont {Z{\"u}gner}}, \bibinfo {author}
+  {\bibfnamefont {T.}~\bibnamefont {Xie}}, \bibinfo {author} {\bibfnamefont
+  {J.}~\bibnamefont {Smith}}, \bibinfo {author} {\bibfnamefont
+  {L.}~\bibnamefont {Sun}}, \bibinfo {author} {\bibfnamefont {Q.}~\bibnamefont
+  {Wang}}, \bibinfo {author} {\bibfnamefont {L.}~\bibnamefont {Kong}}, \bibinfo
+  {author} {\bibfnamefont {C.}~\bibnamefont {Liu}}, \bibinfo {author}
+  {\bibfnamefont {H.}~\bibnamefont {Hao}},\ and\ \bibinfo {author}
+  {\bibfnamefont {Z.}~\bibnamefont {Lu}},\ }\href@noop {} {\enquote {\bibinfo
+  {title} {{MatterSim}: A deep learning atomistic model across elements,
+  temperatures and pressures},}\ }\bibinfo {howpublished} {arXiv:2405.04967}
+  (\bibinfo {year} {2024})\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Rhodes}\ \emph {et~al.}(2025)\citenamefont {Rhodes},
+  \citenamefont {Vandenhaute}, \citenamefont {{\v{S}}imkus}, \citenamefont
+  {Gin}, \citenamefont {Godwin}, \citenamefont {Duignan},\ and\ \citenamefont
+  {Neumann}}]{rhodes2025orbv3}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {B.}~\bibnamefont
+  {Rhodes}}, \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont {Vandenhaute}},
+  \bibinfo {author} {\bibfnamefont {V.}~\bibnamefont {{\v{S}}imkus}}, \bibinfo
+  {author} {\bibfnamefont {J.}~\bibnamefont {Gin}}, \bibinfo {author}
+  {\bibfnamefont {J.}~\bibnamefont {Godwin}}, \bibinfo {author} {\bibfnamefont
+  {T.}~\bibnamefont {Duignan}},\ and\ \bibinfo {author} {\bibfnamefont
+  {M.}~\bibnamefont {Neumann}},\ }\href@noop {} {\enquote {\bibinfo {title}
+  {{Orb-v3}: atomistic simulation at scale},}\ }\bibinfo {howpublished}
+  {arXiv:2504.06231} (\bibinfo {year} {2025})\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Park}\ \emph {et~al.}(2024)\citenamefont {Park},
+  \citenamefont {Kim}, \citenamefont {Hwang},\ and\ \citenamefont
+  {Han}}]{park2024sevennet}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {Y.}~\bibnamefont
+  {Park}}, \bibinfo {author} {\bibfnamefont {J.}~\bibnamefont {Kim}}, \bibinfo
+  {author} {\bibfnamefont {S.}~\bibnamefont {Hwang}},\ and\ \bibinfo {author}
+  {\bibfnamefont {S.}~\bibnamefont {Han}},\ }\href
+  {https://doi.org/10.1021/acs.jctc.4c00190} {\bibfield  {journal} {\bibinfo
+  {journal} {Journal of Chemical Theory and Computation}\ }\textbf {\bibinfo
+  {volume} {20}},\ \bibinfo {pages} {4857} (\bibinfo {year}
+  {2024})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {{MDIL-SNU}}(2025)}]{sevennet}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibnamefont {{MDIL-SNU}}},\
+  }\href@noop {} {\enquote {\bibinfo {title} {{SevenNet}: scalable equivariant
+  interatomic potentials (sevennet-mf-ompa checkpoint)},}\ }\bibinfo
+  {howpublished} {\url{https://github.com/MDIL-SNU/SevenNet}} (\bibinfo {year}
+  {2025})\BibitemShut {NoStop}%
+\end{thebibliography}%

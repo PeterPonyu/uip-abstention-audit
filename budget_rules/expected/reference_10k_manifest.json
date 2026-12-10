@@ -1,0 +1,11 @@
+{
+  "draws": 10000,
+  "seed": 20261210,
+  "seed_stream": [
+    20261210,
+    10000,
+    "model index"
+  ],
+  "engine_sha256": "8a30f68939df459c73e95992d07ccbe622f16ed38df4b5d0eb81eea392dd1add",
+  "script_sha256": "dd04186e594487468349f4ece81ae3645ba2ad42df359527ed23158dd0b6723b"
+}
