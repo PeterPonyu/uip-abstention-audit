@@ -1,0 +1,262 @@
+{
+  "draws": 1000,
+  "seed": 20261210,
+  "cluster": "protostructure_spglib",
+  "tie_break": "reference file order",
+  "coverage": [
+    0.9,
+    0.7,
+    0.5
+  ],
+  "sweep_ratios": [
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9
+  ],
+  "coverage_sweep": [
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8
+  ],
+  "removed_elements": [
+    "O",
+    "Ni",
+    "Al",
+    "Ge",
+    "Cu",
+    "Fe",
+    "Sn",
+    "Si",
+    "F",
+    "S",
+    "N",
+    "P"
+  ],
+  "restricted_strata": {
+    "min_rows": 500,
+    "min_calls": 40
+  },
+  "hubbard_u_metals": [
+    "Co",
+    "Cr",
+    "Fe",
+    "Mn",
+    "Mo",
+    "Ni",
+    "V",
+    "W"
+  ],
+  "prediction_sets": [
+    {
+      "model": "chgnet",
+      "arm": "reference"
+    },
+    {
+      "model": "m3gnet",
+      "arm": "reference"
+    },
+    {
+      "model": "mace",
+      "arm": "reference"
+    },
+    {
+      "model": "orb",
+      "arm": "reference"
+    },
+    {
+      "model": "allegro_mp",
+      "arm": "MP-derived"
+    },
+    {
+      "model": "alphanet_mp",
+      "arm": "MP-derived"
+    },
+    {
+      "model": "dpa3_v1_mptrj",
+      "arm": "MP-derived"
+    },
+    {
+      "model": "dpa3_v2_mptrj",
+      "arm": "MP-derived"
+    },
+    {
+      "model": "eqnorm_mptrj",
+      "arm": "MP-derived"
+    },
+    {
+      "model": "eqv2_s_mp",
+      "arm": "MP-derived"
+    },
+    {
+      "model": "esen_mp",
+      "arm": "MP-derived"
+    },
+    {
+      "model": "grace_2l_mptrj",
+      "arm": "MP-derived"
+    },
+    {
+      "model": "hienet",
+      "arm": "MP-derived"
+    },
+    {
+      "model": "matris_10m_mp",
+      "arm": "MP-derived"
+    },
+    {
+      "model": "matris_mptrj",
+      "arm": "MP-derived"
+    },
+    {
+      "model": "mattersim",
+      "arm": "MP-derived"
+    },
+    {
+      "model": "nequip_mp",
+      "arm": "MP-derived"
+    },
+    {
+      "model": "nequix_mp",
+      "arm": "MP-derived"
+    },
+    {
+      "model": "sevennet_0",
+      "arm": "MP-derived"
+    },
+    {
+      "model": "sevennet_l3i5",
+      "arm": "MP-derived"
+    },
+    {
+      "model": "allegro_oam",
+      "arm": "extended"
+    },
+    {
+      "model": "alphanet_oma",
+      "arm": "extended"
+    },
+    {
+      "model": "dpa31_ft",
+      "arm": "extended"
+    },
+    {
+      "model": "dpa3_v1_openlam",
+      "arm": "extended"
+    },
+    {
+      "model": "dpa3_v2_openlam",
+      "arm": "extended"
+    },
+    {
+      "model": "eqv2_m_omat",
+      "arm": "extended"
+    },
+    {
+      "model": "esen_oam",
+      "arm": "extended"
+    },
+    {
+      "model": "grace_1l_oam",
+      "arm": "extended"
+    },
+    {
+      "model": "grace_2l_oam",
+      "arm": "extended"
+    },
+    {
+      "model": "grace_2l_oam_l",
+      "arm": "extended"
+    },
+    {
+      "model": "grace_3l_oam",
+      "arm": "extended"
+    },
+    {
+      "model": "mace_mpa",
+      "arm": "extended"
+    },
+    {
+      "model": "matris_oam",
+      "arm": "extended"
+    },
+    {
+      "model": "nequip_oam",
+      "arm": "extended"
+    },
+    {
+      "model": "nequip_oam_xl",
+      "arm": "extended"
+    },
+    {
+      "model": "orb_v3",
+      "arm": "extended"
+    }
+  ],
+  "inputs_sha256": {
+    "mt_stage0/data/2023-12-13-wbm-summary.csv.gz": "adbdd8b24086d4888195d8894c77f6d5fb29ce33bbb5d7d3898b4d79e964dc54",
+    "mt_uip/chgnet_pred.csv": "d84578eb02843a3f468760d01320671433867b35e969b5aa0f2b98d3293b444e",
+    "mt_uip/m3gnet_pred.csv": "8c4e136bf1b8e577973ba05dccafabda47dbc3b448b13ed6874484b25e028737",
+    "mt_uip/mace_pred.csv": "d37eed9ec6a5ee0e9993de2009ee177e3bacffffb7f1dd922fc7d786a38753d2",
+    "mt_uip/orb_pred.csv": "9df863e74a88cd89e234ab1f5bec02d3b226fb908f92278c7d8eb423ca53ac76",
+    "mt_uip_roster25/allegro_mp_pred.csv": "32d0fafb34f350ed6420feee62c0f9dc570bf2a4f60b2eb55668962cfc73fd1b",
+    "mt_uip_roster25/alphanet_mp_pred.csv": "5b16600c75004cec784ef4b032a1d54d12f1d13e211cf924c3b9bc0ea61b43cf",
+    "mt_uip_roster25/dpa3_v1_mptrj_pred.csv": "fafbbbad267734ee06a34067cac1a0f794517d6cbdae2e55f21cd34f6998ae4e",
+    "mt_uip_roster25/dpa3_v2_mptrj_pred.csv": "2dbb127ec069e098b08db61ff46aa77c2336ac349c279315af7e226a3d739784",
+    "mt_uip_roster25/eqnorm_mptrj_pred.csv": "0d3ea64f7899897ed6d914c79cf6bdd3dee170706edbc357db85873010e3c7a4",
+    "mt_uip_roster25/eqv2_s_mp_pred.csv": "74399a5eb3ad02f48b4a842ad43c1e15e9cf94ccf93f19e86cd1c20b26de1faa",
+    "mt_uip_roster25/esen_mp_pred.csv": "fc920f28425c93a977df2948ff59d2dca6b081c4525b933e68ba240d89256b82",
+    "mt_uip_roster25/grace_2l_mptrj_pred.csv": "7cf0ff26b6eb7bc175256aac929029cd1453bb1114bcc792969cf82034482908",
+    "mt_uip_roster25/hienet_pred.csv": "2efcde52fd285d74452e61143966e62b2769b285392de4873789c7ba68917199",
+    "mt_uip_roster25/matris_10m_mp_pred.csv": "6226e419900ab2ef8f8643cd08ba28552fcafa84f209a72ebe58543c5b24a268",
+    "mt_uip_roster25/matris_mptrj_pred.csv": "818a4c0f1acfa3bc1b3789fcd5ed9e4625f0163fa58348d66f98e1e36ea6c39f",
+    "mt_uip_roster25/mattersim_pred.csv": "ad84a54eee0bd8497b58c4e30fa704c71279ed786908a5cffe90d7caffd727ad",
+    "mt_uip_roster25/nequip_mp_pred.csv": "1dca5e906d19737fa36e8959b89292f834aaf35fbb1c945b443b7499a8c8beb6",
+    "mt_uip_roster25/nequix_mp_pred.csv": "477edcaa532c4f4456f940b811d3f9e0160ce8893636fe5b2f430ec5574a98f7",
+    "mt_uip_roster25/sevennet_0_pred.csv": "95ceeb399f4f67878778fb59501a0f1d4bc5a7839fd29fc52f328389fd0ebc28",
+    "mt_uip_roster25/sevennet_l3i5_pred.csv": "2cc71d0e30bcaac8ab298bb0a659dc4f352052a08ae8b3ff754439dff86c3835",
+    "mt_uip_roster25/allegro_oam_pred.csv": "4ba5809ea06b1f703133237779b7907c0151fb6c976527b031cb1ec43fcab7c7",
+    "mt_uip_roster25/alphanet_oma_pred.csv": "d3a48d3f9948cb5fe79a0b4b9b02be986efac1741930002734517f3a61c620a8",
+    "mt_uip_roster25/dpa31_ft_pred.csv": "620d5cb0c3b0039cf8cbdc59529648d60916d12e8536bda33788027e1cfb4ec1",
+    "mt_uip_roster25/dpa3_v1_openlam_pred.csv": "14422b3b46bcf52bea40adb392ea16493eed705eff072490f89509b2ce8b99af",
+    "mt_uip_roster25/dpa3_v2_openlam_pred.csv": "0fb368f010c6fb105f719dd2b6662aef5206a46a4dbf2b7a44027d47559e559c",
+    "mt_uip_roster25/eqv2_m_omat_pred.csv": "5699de522fb2d297bca4295103e9510088496cff8d3ef25d9afd28788cd434ad",
+    "mt_uip_roster25/esen_oam_pred.csv": "0e24cfdadbede230f0a36db02b69a32ccd32b568e78f6a0036bc6a8f4c173492",
+    "mt_uip_roster25/grace_1l_oam_pred.csv": "95bd3b242d2c74e60b1555f9d5a2154aad7b6352b439e702247e3b2fc4ec3815",
+    "mt_uip_roster25/grace_2l_oam_pred.csv": "94fce23599c3e115bad82e1e8e218ab3409a11e51f9d117778a8730dcb07081b",
+    "mt_uip_roster25/grace_2l_oam_l_pred.csv": "bf72c83803485b0474766b77fa3e5d1f0aff696f3ebc716a341f1557c46b15e3",
+    "mt_uip_roster25/grace_3l_oam_pred.csv": "c3c458af827646db0edfa0da16d37f87437722c52c81c7acacf0e9647c3f2869",
+    "mt_uip_roster25/mace_mpa_pred.csv": "9ec72de73c7a48f7eb3151dc30578c06f5c8d6ae3545474f24a1f8655f42e43f",
+    "mt_uip_roster25/matris_oam_pred.csv": "2161db361d3613b3ea0db3117761965c70c30a8373d406e7f7be146dc099a228",
+    "mt_uip_roster25/nequip_oam_pred.csv": "24504fb735ce5cf4b7285d1c2eef6b59cb5398994716510f5c5d9e8fe71c1707",
+    "mt_uip_roster25/nequip_oam_xl_pred.csv": "4460b8a9c85bcae95267d45cf38dde704dcd3d10a791416c07cc68210dab386b",
+    "mt_uip_roster25/orb_v3_pred.csv": "f3d26ffaf820f494938ff934f7cf9697c8c2ead74bcf72c60d5967eb25406ff6"
+  },
+  "outputs_sha256": {
+    "endpoints.csv": "743e2bd2f13ca6561c3273658ed041e8e37e6f3fbd1c19112f83f603c9d9ee0d",
+    "gains.csv": "6f31b32c247ff106c6e45f5512308f221a4976705bf08696f608f1c4292e0d36",
+    "contrasts.csv": "ba2e2e77436ed81c9d6dbac2f9e93d51d0818a25f42b8fe6283fc3f39277cb8f",
+    "rule_differences.csv": "69d39fa2f4bacaf6284ee343bde1b84b1745590c93b63a508ba682eb09288fd0",
+    "local_precision.csv": "d7ef33f87ce610e6825b4e7b0238641e8b9d108cae1d4b6772436d1524a84671",
+    "diagnostics.csv": "23dd1a36fa858aa530611938502731bd15f9640f33b84a817a4d94a511489c1b",
+    "curves.csv": "6c50e88f0126903f4e9c5aba4f954ac9a52320918510732aedfa25428e9a608e",
+    "baseline.csv": "b000f121cd4b27c52ac0e921e6f800f776a4676d0d17738a57c2f17f834a7468",
+    "populations.csv": "89d2095312e90c57e07ec51da8dd185503f9325233b601b5e04bd6690d345d72"
+  },
+  "python": "3.13.5",
+  "numpy": "2.2.6",
+  "pandas": "2.3.3",
+  "engine_sha256": "8a30f68939df459c73e95992d07ccbe622f16ed38df4b5d0eb81eea392dd1add",
+  "runner_sha256": "81caa8cfbdc0f9a1ccb5cd75a4dc805a5892ebfad4f9575cee2672fd80f3abfa",
+  "wall_seconds": 119.0
+}

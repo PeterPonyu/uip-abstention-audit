@@ -1,5 +1,5 @@
 {
-  "version": "0.3.0",
+  "version": "0.5.0",
   "files": [
     {
       "path": ".gitignore",
@@ -8,18 +8,18 @@
     },
     {
       "path": ".zenodo.json",
-      "bytes": 1553,
-      "sha256": "2d6edffc2839b775097b2f5d4b3fa1664c63bb976166879e1c2104942b3624f4"
+      "bytes": 2073,
+      "sha256": "4c46450b8eee615e68aa8dae0f3067f34912dd0f01724eea31678e832bcb2a5f"
     },
     {
       "path": "CITATION.cff",
-      "bytes": 1084,
-      "sha256": "43fb65f32b6ce682b0a7a0716cb0e4f522cc95d8c90b2d2f1f392a1114059f88"
+      "bytes": 1623,
+      "sha256": "103aa5b603468e2c5dfcf9ddbfbb0cf9bad67a09ea51bb23478a6dbc6580eada"
     },
     {
       "path": "DATA_MANIFEST.md",
-      "bytes": 4986,
-      "sha256": "4f449bf8350cb57c6e40005f83fd50cf21ced2a0a9ec8139adc91d4218666b23"
+      "bytes": 6561,
+      "sha256": "8fea2f7b89404285e722015fa2986e54b5fc91769f992a945c1818cda1db3eb4"
     },
     {
       "path": "LICENSE",
@@ -28,18 +28,88 @@
     },
     {
       "path": "PUBLIC_RELEASE_FILES.txt",
-      "bytes": 4030,
-      "sha256": "8e63c20c8e0b2abb6e1a5dc1da219ba5b5b30ef47dd4f95ad7eaf16fe4e4a23e"
+      "bytes": 4565,
+      "sha256": "c1c0e1fc9d26de47095f1d63f2ddcdbd6337b4c2991454aaee339a9dbc275e43"
     },
     {
       "path": "README.md",
-      "bytes": 6217,
-      "sha256": "017a1ac1467c8a4e8890802c4aa965dc5d43f0f60cc59142fb7d49d8e1c46531"
+      "bytes": 3365,
+      "sha256": "fc0240e14e9b40129dfe79bb87601219a55fa957f59f59c2df4dc0d54e0b9efb"
     },
     {
       "path": "ZENODO.md",
-      "bytes": 1243,
-      "sha256": "9f1ff2c803ac9fa3f7606d042e037c3b4d4e3b05fba7cda4f8f82e0a88d281e2"
+      "bytes": 1863,
+      "sha256": "71864887ba03e5b80f5545875e00bb87610128516e1f947e7598c3b0f086e455"
+    },
+    {
+      "path": "budget_rules/README.md",
+      "bytes": 6063,
+      "sha256": "fd834c7c942ce33f10d65d6a1ea7f3b11becb4cb780e2140c5c55c0d429c202e"
+    },
+    {
+      "path": "budget_rules/analysis/engine.py",
+      "bytes": 15112,
+      "sha256": "8a30f68939df459c73e95992d07ccbe622f16ed38df4b5d0eb81eea392dd1add"
+    },
+    {
+      "path": "budget_rules/analysis/reference_10k.py",
+      "bytes": 2973,
+      "sha256": "dd04186e594487468349f4ece81ae3645ba2ad42df359527ed23158dd0b6723b"
+    },
+    {
+      "path": "budget_rules/analysis/run_analysis.py",
+      "bytes": 6886,
+      "sha256": "81caa8cfbdc0f9a1ccb5cd75a4dc805a5892ebfad4f9575cee2672fd80f3abfa"
+    },
+    {
+      "path": "budget_rules/analysis/summarise.py",
+      "bytes": 14303,
+      "sha256": "1dcca3bea72a12d1847f567c60e35fecdbf10c900f4aea95d5acd40bdb0180ea"
+    },
+    {
+      "path": "budget_rules/expected/manifest.json",
+      "bytes": 8341,
+      "sha256": "fa41774a743ce5dc3f9d745dad6a70d9ca52d48bf7f015f78309d5126c66d53f"
+    },
+    {
+      "path": "budget_rules/expected/reference_10k_manifest.json",
+      "bytes": 282,
+      "sha256": "9a12e16313c480eb98cd89b3bef2728901f1eafd33628f456f7f3abd612d538a"
+    },
+    {
+      "path": "budget_rules/fetch_predictions.py",
+      "bytes": 5176,
+      "sha256": "98695e35afa48ef77f9a663b6657bf853c007a605562be7b51575aedb7cb3a60"
+    },
+    {
+      "path": "budget_rules/figures/make_figures.py",
+      "bytes": 41065,
+      "sha256": "962087b50997e16c251e6356e47298d44aaf40445540e2f8c606ce88ce7730cc"
+    },
+    {
+      "path": "budget_rules/figures/make_graphical_abstract.py",
+      "bytes": 7830,
+      "sha256": "40f809d3a07c8915294715897c1980aad0e9d4d98234cc7ebb082741ac054ebd"
+    },
+    {
+      "path": "budget_rules/figures/make_si_figure.py",
+      "bytes": 12081,
+      "sha256": "a1fba9ed4d57323f808557dba222db87d72344e2777ea2482356dcee8b8d2823"
+    },
+    {
+      "path": "budget_rules/prediction_sources.json",
+      "bytes": 1707,
+      "sha256": "796f2ff829a245e4cddce9a69368fe8b9ac8d3e1521ed1fcfbf98fcf85beb84b"
+    },
+    {
+      "path": "budget_rules/roster.json",
+      "bytes": 993,
+      "sha256": "d667d0e5252b4d7edc18a3942cf25012101c4893268d5fd29833c6db5943ecfa"
+    },
+    {
+      "path": "budget_rules/tables/make_tables.py",
+      "bytes": 22424,
+      "sha256": "0c6861b752edb210e70ed07c19a953cb032419027153fafbd2b950d10d9a194d"
     },
     {
       "path": "fetch_data.sh",
@@ -228,8 +298,8 @@
     },
     {
       "path": "requirements.txt",
-      "bytes": 2465,
-      "sha256": "b4359b40b6aced675fa947b574aa14125924abb99ea36f5a9ebd50c3e589d987"
+      "bytes": 2901,
+      "sha256": "2c01d2d174a63a12ff76170088521b58227f0666e180e96d984a9a53e3415348"
     },
     {
       "path": "research/results/MT29/mt29_b5b_knapsack_constrained-exec-2026-06-29.json",
@@ -442,6 +512,11 @@
       "sha256": "f0d41a4d5302a311f2caedd07a2bb09846f453da0c45f85f60dd0d4fd3c6fc08"
     },
     {
+      "path": "tests/test_budget_rules.py",
+      "bytes": 3094,
+      "sha256": "09a4fb000e3d56f8c4dfe716f822c253cd431eed1f247602d51a55e13a1031cf"
+    },
+    {
       "path": "tests/test_hull_math.py",
       "bytes": 6490,
       "sha256": "def1a8ea36fdf53f3a9ce8a1669163614ffeae619f29fae29d2c469a76e1a9d8"
@@ -454,7 +529,7 @@
     {
       "path": "tools/build_release.py",
       "bytes": 4180,
-      "sha256": "c51c4794985bc88f42264984cd050baa80602ff3e7c7775d07d5151fe84bb616"
+      "sha256": "f7d031295a71b025d366ac105fab4a82bec71b5fc5be77d6074c45fca933b88c"
     }
   ]
 }

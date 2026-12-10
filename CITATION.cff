@@ -1,10 +1,12 @@
 cff-version: 1.2.0
-message: "If you use this software or analysis pipeline, please cite this release."
-title: "Chemistry-stratified reliability audit of selective abstention for universal machine-learning interatomic potentials"
+message: "If you use this software, please cite this release."
+title: "Analysis code for: Candidate-budget rules decide which chemistry gains most from abstention in machine-learning crystal stability screening"
 abstract: >-
-  Sanitized, hermetic code and frozen result records supporting a chemistry-stratified
-  selective-abstention audit of universal machine-learning interatomic potentials on
-  Matbench Discovery.
+  Code and analysis records for chemistry-stratified selective abstention with universal
+  machine-learning interatomic potentials in Matbench Discovery crystal stability screening.
+  Version 0.5.0 adds budget_rules/, which scores three candidate-budget rules (common count,
+  matched coverage, own half) with paired prototype-blocked bootstrap intervals and writes
+  the article's tables and figures.
 type: software
 authors:
   - family-names: "Fu"
@@ -12,23 +14,26 @@ authors:
     email: "fuzeyu09@gmail.com"
     orcid: "https://orcid.org/0009-0001-8329-0108"
     affiliation: "State Key Laboratory of Trauma and Chemical Poisoning, Institute of Combined Injury, Army Medical University, Chongqing, China"
-version: "0.3.0"
-doi: 10.5281/zenodo.21524096
-date-released: "2026-07-24"
+version: "0.5.0"
+doi: 10.5281/zenodo.25059482
+date-released: "2026-12-10"
 repository-code: "https://github.com/PeterPonyu/uip-abstention-audit"
 license: MIT
 keywords:
-  - machine-learned interatomic potentials
+  - machine-learning interatomic potentials
   - selective prediction
   - abstention
-  - uncertainty quantification
-  - Matbench Discovery
+  - candidate budget
   - crystal stability
-  - reliability audit
+  - Matbench Discovery
+  - prototype-blocked bootstrap
 identifiers:
   - type: doi
-    value: 10.5281/zenodo.21524096
-    description: "Version 0.3.0"
+    value: 10.5281/zenodo.25059482
+    description: "Version 0.5.0"
   - type: doi
-    value: 10.5281/zenodo.21130295
+    value: 10.5281/zenodo.21130294
     description: "Concept DOI (all versions)"
+  - type: doi
+    value: 10.6084/m9.figshare.35276839
+    description: "Result tables and figure source data of version 0.5.0 (Figshare)"

@@ -96,7 +96,7 @@ def build(destination: Path) -> None:
         manifest.append({"path": relative, "bytes": target.stat().st_size, "sha256": digest(target)})
     release_manifest = destination / "RELEASE_MANIFEST.json"
     release_manifest.write_text(
-        json.dumps({"version": "0.3.0", "files": manifest}, indent=2) + "\n",
+        json.dumps({"version": "0.5.0", "files": manifest}, indent=2) + "\n",
         encoding="utf-8",
     )
     print(f"built {destination} with {len(manifest)} allowlisted files")

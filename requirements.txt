@@ -10,6 +10,12 @@ pandas==2.3.3
 scikit-learn==1.8.0
 scipy==1.17.1
 matplotlib==3.10.8
+openpyxl==3.1.5      # budget_rules figure source-data workbooks
+pytest>=8            # tests/ (unit tests, including tests/test_budget_rules.py)
+
+# budget_rules/ (version 0.5.0) needs numpy, pandas, scipy (kendalltau in summarise.py), matplotlib and
+# openpyxl. The article's run used Python 3.13.5, NumPy 2.2.6, pandas 2.3.3, SciPy 1.16.3,
+# matplotlib 3.10.8 and openpyxl 3.1.5; the graphical abstract is exported with Inkscape 1.4.
 
 # Local vendored package — provides relmetrics.multiplicity (BH-FDR / Holm) and
 # relmetrics.provenance used by mt29_multiplicity_correction.py (and other

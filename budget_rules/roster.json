@@ -1,0 +1,43 @@
+{
+  "description": "The 32 additional Matbench Discovery prediction records analysed besides CHGNet, M3GNet, MACE and Orb. MP_arm: trained on Materials Project data only; OMat_arm: with additional Open Materials, Alexandria or OpenLAM data.",
+  "MP_arm": {
+    "models": [
+      "allegro_mp",
+      "alphanet_mp",
+      "dpa3_v1_mptrj",
+      "dpa3_v2_mptrj",
+      "eqnorm_mptrj",
+      "eqv2_s_mp",
+      "esen_mp",
+      "grace_2l_mptrj",
+      "hienet",
+      "matris_10m_mp",
+      "matris_mptrj",
+      "mattersim",
+      "nequip_mp",
+      "nequix_mp",
+      "sevennet_0",
+      "sevennet_l3i5"
+    ]
+  },
+  "OMat_arm": {
+    "models": [
+      "allegro_oam",
+      "alphanet_oma",
+      "dpa31_ft",
+      "dpa3_v1_openlam",
+      "dpa3_v2_openlam",
+      "eqv2_m_omat",
+      "esen_oam",
+      "grace_1l_oam",
+      "grace_2l_oam",
+      "grace_2l_oam_l",
+      "grace_3l_oam",
+      "mace_mpa",
+      "matris_oam",
+      "nequip_oam",
+      "nequip_oam_xl",
+      "orb_v3"
+    ]
+  }
+}
