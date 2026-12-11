@@ -1,4 +1,4 @@
-/* UIP abstention audit code leaf — slag/oxide chrome, not gateway or workshop kit. */
+/* Project page of the UIP abstention audit code. */
 :root {
   --ink: #152026;
   --paper: #dce6ea;
@@ -13,7 +13,7 @@
 html, body { margin: 0; padding: 0; }
 html { background: var(--paper); }
 
-body[data-site-binding="uip-code-leaf"] {
+body {
   color: var(--ink);
   font: 17px/1.55 "IBM Plex Sans", "Segoe UI", sans-serif;
   min-height: 100vh;

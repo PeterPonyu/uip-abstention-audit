@@ -1,5 +1,5 @@
-# Landing-only Pages. No Eleventy companion. No page_build. No peaceiris.
-name: Pages companion
+# Builds the project page from pages-landing/.
+name: Project page
 
 on:
   push:
@@ -21,14 +21,18 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Fail closed if landing carries thesis or result tokens
+      - name: Check that the page is a code description
         run: |
           set -euo pipefail
           test -f pages-landing/index.html
           test -f pages-landing/404.html
           test -f pages-landing/landing.css
-          if grep -ERi 'Thesis|unpublished results|12\.4%|256,963|256963|99\.7%|45 of 60|w2_daf|w4_error|w8_mechanism|paper_jcp|Journal of Chemical Physics|this paper|manuscript' pages-landing/; then
-            echo 'pages-landing must stay a code description (no thesis / result tokens)' >&2
+          if find pages-landing -type f ! -name '*.html' ! -name '*.css' ! -name '.nojekyll' | grep .; then
+            echo 'pages-landing may hold only HTML and CSS files' >&2
+            exit 1
+          fi
+          if grep -ERil --include='*.html' '<(img|svg|figure|table|canvas|script)[ >]|[0-9]%' pages-landing; then
+            echo 'pages-landing must not carry figures, tables, scripts or percentages' >&2
             exit 1
           fi
       - name: Upload Pages artifact
