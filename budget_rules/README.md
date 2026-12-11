@@ -34,6 +34,9 @@ mt_uip/{chgnet,m3gnet,mace,orb}_pred.csv       four reference prediction sets
 mt_uip_roster25/<record>_pred.csv              32 further prediction sets (roster.json)
 ```
 
+`roster.json` lists the 32 further records in two training-data groups: 15 trained on MPtrj only
+(`MP_arm`) and 17 trained with additional data (`OMat_arm`), with the training sets of each record.
+
 `fetch_predictions.py` downloads them by Figshare file id, checks the published MD5 and converts each
 prediction file to two columns (`material_id`, `e_form_pred`). It then compares every file with the
 SHA-256 of the analysed copy:
@@ -64,7 +67,8 @@ python figures/make_graphical_abstract.py --out figures
 The first command takes about 2 min with 20 worker processes on a 24-thread processor
 (`--workers` sets the number). `secondary/` holds six tables of secondary analyses (within-oxide
 partitions, error tails, test-half calibration, temporal holdout and allocation, model attribution).
-These are exported from the earlier analysis records of this repository and are not recomputed here.
+These are exported from the analysis records in `research/` and `results_expansion_*/` and are not
+recomputed here.
 They are part of the Figshare deposit below. The graphical abstract is exported with Inkscape 1.4.
 
 ## Outputs
@@ -104,6 +108,6 @@ and openpyxl 3.1.5. Unit tests: `python -m pytest ../tests/test_budget_rules.py`
 
 ## Archives
 
-- Code: Zenodo, [10.5281/zenodo.25059482](https://doi.org/10.5281/zenodo.25059482) (tag `v0.5.0`).
+- Code: Zenodo, [10.5281/zenodo.25077459](https://doi.org/10.5281/zenodo.25077459) (tag `v0.5.1`).
 - Result tables, bootstrap summaries, secondary tables and figure source data: Figshare,
-  [10.6084/m9.figshare.35276839.v1](https://doi.org/10.6084/m9.figshare.35276839.v1).
+  [10.6084/m9.figshare.35276839.v2](https://doi.org/10.6084/m9.figshare.35276839.v2).

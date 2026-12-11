@@ -1,7 +1,6 @@
 #!/usr/bin/env python
-"""MT29 — Arm 2b (NEXT-EXPERIMENTS.md item 2): convex-hull recompute on a validation
-subset, to bound the fixed-hull approximation used everywhere else in MT29
-(see the fixed-hull limitation in README.md).
+"""MT29 — Arm 2b: convex-hull recompute on a validation
+subset, to bound the fixed-hull approximation used everywhere else in MT29.
 
 For a stratified random sample of WBM test structures (default 5,000, stratified
 across the 6 anion families used throughout MT29 — mt29_stage1_chem_yield.anion_family),
@@ -12,7 +11,7 @@ Reports the distribution of (fixed_hull_pred - recomputed_hull_pred) per stratum
 model, and whether any structure's STABLE/UNSTABLE call (sign of hull_pred) flips
 between the two methods.
 
-DATA (network + ~1-2 GB, NOT fetched here — see RUNME_CONTAINER.md / fetch_data.sh): MP
+DATA (network + ~1-2 GB, NOT fetched here — see fetch_data.sh): MP
 reference entries via `matbench_discovery.data.DataFiles.mp_computed_structure_entries`
 (guarded import; requires `pip install matbench-discovery pymatgen`). pymatgen is used
 ONLY by `load_mp_reference_entries` to flatten each `ComputedStructureEntry` into plain
@@ -143,7 +142,7 @@ def load_mp_reference_entries(mp_entries_path: str) -> pd.DataFrame:
     except ImportError as e:
         raise RuntimeError(
             'pymatgen is required to read MP reference entries for the real hull '
-            'recompute; pip install pymatgen matbench-discovery (see RUNME_CONTAINER.md).'
+            'recompute; pip install pymatgen matbench-discovery.'
         ) from e
     with open(mp_entries_path, 'rb') as f:
         entries = pickle.load(f)

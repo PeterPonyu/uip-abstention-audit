@@ -33,5 +33,5 @@ hf_cache/
 huggingface_hub/
 datasets_cache/
 
-# oh-my-claudecode orchestration session state (tool-generated, not research provenance)
+# local tool state
 .omc/

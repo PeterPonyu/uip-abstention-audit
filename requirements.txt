@@ -1,10 +1,5 @@
-# materials-mlip-research (MT29) — Python dependencies
-# Pinned to the versions present in the environment used for packaging (2026-07-02),
-# read via `python3 -c "import x; print(x.__version__)"`. Python 3.13.
-#
-# These five cover the entire headline MT29 analysis pipeline
-# (research/results/MT29/*.py) and the figure generator
-# (manuscripts/figures/render_figures.py, F5_committee_variance.py).
+# Python dependencies of the analysis code (Python 3.13), pinned to the versions of the environment
+# that produced the records in research/ and results_expansion_*/.
 numpy==2.2.6
 pandas==2.3.3
 scikit-learn==1.8.0
@@ -13,33 +8,13 @@ matplotlib==3.10.8
 openpyxl==3.1.5      # budget_rules figure source-data workbooks
 pytest>=8            # tests/ (unit tests, including tests/test_budget_rules.py)
 
-# budget_rules/ (version 0.5.0) needs numpy, pandas, scipy (kendalltau in summarise.py), matplotlib and
-# openpyxl. The article's run used Python 3.13.5, NumPy 2.2.6, pandas 2.3.3, SciPy 1.16.3,
-# matplotlib 3.10.8 and openpyxl 3.1.5; the graphical abstract is exported with Inkscape 1.4.
+# budget_rules/ needs numpy, pandas, scipy (kendalltau in summarise.py), matplotlib and openpyxl.
+# The article's run used Python 3.13.5, NumPy 2.2.6, pandas 2.3.3, SciPy 1.16.3, matplotlib 3.10.8
+# and openpyxl 3.1.5; the graphical abstract is exported with Inkscape 1.4.
 
-# Local vendored package — provides relmetrics.multiplicity (BH-FDR / Holm) and
-# relmetrics.provenance used by mt29_multiplicity_correction.py (and other
-# multiplicity / stamp_result call sites). The package is vendored under
-# ./relmetrics/ at the repo root (see relmetrics/VENDORED_FROM.md), so no
-# install step is required: the analysis scripts and smoke_test resolve it
-# from the repo root via sys.path. The vendored copy is MIT-licensed from
-# the upstream reliability-commons project (same author).
-# (declares its own numpy>=1.22, scipy>=1.8 deps; version 0.2.0.dev0+mt29vendored)
+# relmetrics/ (BH-FDR and Holm helpers, provenance stamps) is vendored at the repository root under
+# the MIT license (see relmetrics/VENDORED_FROM.md) and needs no install step.
 
-# ---------------------------------------------------------------------------
-# OPTIONAL — NOT required for the MT29 headline results, figures, or the new-arm
-# pytest suite (tests/test_hull_math.py, test_uip_inference.py, test_stage1_oam_arm.py,
-# test_hull_recompute_validation.py all run --smoke/mocked, CPU-only, no installs
-# below needed). Only the deferred GPU molecular-dynamics probes
-# (research/mt_gpu_*.py), the MEEP inverse-crime script
-# (research/mt23_meep_invcrime.py), and a REAL (non-smoke) run of the
-# NEXT-EXPERIMENTS.md decisive arms on the AutoDL container (RUNME_CONTAINER.md) need
-# these. Left unpinned/commented so a CPU-only reproducer is not forced to install
-# them.
-#   ase                  # ASE — atomic structures for GPU MD scripts + Arm 1 UIP inference
-#   torch                # PyTorch — GPU MD + UIP inference (env had 2.12.0+cu130 / cu128 on AutoDL)
-#   meep                 # FDTD (mt23_meep_invcrime.py only)
-#   fairchem-core        # Arm 1 (mt29_uip_inference.py): eSEN-30M-OAM checkpoint (gated, HF click-through)
-#   sevenn               # Arm 1 (mt29_uip_inference.py): SevenNet-MF-ompa checkpoint (un-gated fallback)
-#   pymatgen             # Arm 2 (mt29_hull_recompute_validation.py): MP reference-entry parsing
-#   matbench-discovery   # Arm 1 + Arm 2: WBM initial structures + MP computed-structure-entries fetch (fetch_data.sh)
+# Optional, not needed for the result records, budget_rules/ or the unit tests:
+#   matbench-discovery   # fetch_data.sh: WBM initial structures and MP computed structure entries
+#   pymatgen             # full (non-mocked) run of mt29_hull_recompute_validation.py
