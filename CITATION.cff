@@ -4,9 +4,8 @@ title: "Analysis code for: Candidate-budget rules decide which chemistry gains m
 abstract: >-
   Code and analysis records for chemistry-stratified selective abstention with universal
   machine-learning interatomic potentials in Matbench Discovery crystal stability screening.
-  Version 0.5.0 adds budget_rules/, which scores three candidate-budget rules (common count,
-  matched coverage, own half) with paired prototype-blocked bootstrap intervals and writes
-  the article's tables and figures.
+  budget_rules/ scores three candidate-budget rules (common count, matched coverage, own half)
+  with paired prototype-blocked bootstrap intervals and writes the article's tables and figures.
 type: software
 authors:
   - family-names: "Fu"
@@ -14,9 +13,9 @@ authors:
     email: "fuzeyu09@gmail.com"
     orcid: "https://orcid.org/0009-0001-8329-0108"
     affiliation: "State Key Laboratory of Trauma and Chemical Poisoning, Institute of Combined Injury, Army Medical University, Chongqing, China"
-version: "0.5.0"
-doi: 10.5281/zenodo.25059482
-date-released: "2026-12-10"
+version: "0.5.1"
+doi: 10.5281/zenodo.25077459
+date-released: "2026-12-11"
 repository-code: "https://github.com/PeterPonyu/uip-abstention-audit"
 license: MIT
 keywords:
@@ -29,11 +28,11 @@ keywords:
   - prototype-blocked bootstrap
 identifiers:
   - type: doi
-    value: 10.5281/zenodo.25059482
-    description: "Version 0.5.0"
+    value: 10.5281/zenodo.25077459
+    description: "Version 0.5.1"
   - type: doi
     value: 10.5281/zenodo.21130294
     description: "Concept DOI (all versions)"
   - type: doi
-    value: 10.6084/m9.figshare.35276839
-    description: "Result tables and figure source data of version 0.5.0 (Figshare)"
+    value: 10.6084/m9.figshare.35276839.v2
+    description: "Result tables and figure source data (Figshare)"

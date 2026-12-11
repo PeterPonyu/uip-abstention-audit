@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""MT29 — Arm 2a (NEXT-EXPERIMENTS.md item 2): pure convex-hull-recompute math.
+"""MT29 — Arm 2a: pure convex-hull-recompute math.
 
 Independent of pymatgen/matbench-discovery (numpy + scipy only, both already hard deps
 — see requirements.txt), so it is directly unit-testable on hand-checkable toy systems

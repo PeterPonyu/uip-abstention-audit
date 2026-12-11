@@ -120,7 +120,7 @@
     },
     {
       "model": "mattersim",
-      "arm": "MP-derived"
+      "arm": "extended"
     },
     {
       "model": "nequip_mp",
@@ -243,20 +243,20 @@
     "mt_uip_roster25/orb_v3_pred.csv": "f3d26ffaf820f494938ff934f7cf9697c8c2ead74bcf72c60d5967eb25406ff6"
   },
   "outputs_sha256": {
-    "endpoints.csv": "743e2bd2f13ca6561c3273658ed041e8e37e6f3fbd1c19112f83f603c9d9ee0d",
-    "gains.csv": "6f31b32c247ff106c6e45f5512308f221a4976705bf08696f608f1c4292e0d36",
-    "contrasts.csv": "ba2e2e77436ed81c9d6dbac2f9e93d51d0818a25f42b8fe6283fc3f39277cb8f",
-    "rule_differences.csv": "69d39fa2f4bacaf6284ee343bde1b84b1745590c93b63a508ba682eb09288fd0",
-    "local_precision.csv": "d7ef33f87ce610e6825b4e7b0238641e8b9d108cae1d4b6772436d1524a84671",
-    "diagnostics.csv": "23dd1a36fa858aa530611938502731bd15f9640f33b84a817a4d94a511489c1b",
-    "curves.csv": "6c50e88f0126903f4e9c5aba4f954ac9a52320918510732aedfa25428e9a608e",
-    "baseline.csv": "b000f121cd4b27c52ac0e921e6f800f776a4676d0d17738a57c2f17f834a7468",
-    "populations.csv": "89d2095312e90c57e07ec51da8dd185503f9325233b601b5e04bd6690d345d72"
+    "endpoints.csv": "c458d5c3833b5ed730b6abb1a3e07243c5f51691791090deba0cd4891b5cf006",
+    "gains.csv": "09912e62b1582ec6a1f7620843bc927762388f01aee4fccfd1ecb73afa8ecfc0",
+    "contrasts.csv": "1a63503eb2297f465df17037a6c009bc7be49e7e0ef53fd5434b1c6b0cf3196a",
+    "rule_differences.csv": "668140d9400d6f3b4770d450ff19cc6699fabc05299d2e3fb260c158cefa2d93",
+    "local_precision.csv": "e5e0ef214d536bed755fdbaf5760b30a21abe919c0da5f15ab8be8d304b2108f",
+    "diagnostics.csv": "cfc17c42d2b5b81dbb0da90317722cb097b93394f118c99c791def3952bb84ed",
+    "curves.csv": "678de09adfedef3365177122a3b69d9296b87d40abe1012081d40cab8d23a726",
+    "baseline.csv": "288dd46afde9c75584e5db871cf49c118a633b3771c76835c358217fa8802f54",
+    "populations.csv": "0d4eb86f34403a8c1798dcbb66f478a05832d62165a243b3e6a55fba15c15b35"
   },
   "python": "3.13.5",
   "numpy": "2.2.6",
   "pandas": "2.3.3",
   "engine_sha256": "8a30f68939df459c73e95992d07ccbe622f16ed38df4b5d0eb81eea392dd1add",
-  "runner_sha256": "81caa8cfbdc0f9a1ccb5cd75a4dc805a5892ebfad4f9575cee2672fd80f3abfa",
-  "wall_seconds": 119.0
+  "runner_sha256": "09f6416d285d151e1367db4d1d77c0e08fb9ef51dcf4df521bd58ca43af17503",
+  "wall_seconds": 105.1
 }
