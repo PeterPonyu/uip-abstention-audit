@@ -1,6 +1,6 @@
 {
   "title": "Analysis code for: Candidate-budget rules decide which chemistry gains most from abstention in machine-learning crystal stability screening",
-  "description": "Version 0.5.0 adds budget_rules/: the code of the article 'Candidate-budget rules decide which chemistry gains most from abstention in machine-learning crystal stability screening'. It scores three candidate-budget rules (common count, matched coverage, own half) in six anion-priority chemistries for 36 Matbench Discovery prediction sets with paired prototype-blocked bootstrap intervals, and writes the article's tables and figures. Result tables and figure source data: https://doi.org/10.6084/m9.figshare.35276839. The earlier analysis records of the project remain in research/ and results_expansion_*/. External Matbench Discovery prediction files are not redistributed; fetch_predictions.py downloads them by Figshare file id.",
+  "description": "Version 0.5.0 adds budget_rules/: the code of the article 'Candidate-budget rules decide which chemistry gains most from abstention in machine-learning crystal stability screening'. It scores three candidate-budget rules (common count, matched coverage, own half) in six anion-priority chemistries for 36 Matbench Discovery prediction sets with paired prototype-blocked bootstrap intervals, and writes the article's tables and figures. Result tables and figure source data: https://doi.org/10.6084/m9.figshare.35276839.v1. The earlier analysis records of the project remain in research/ and results_expansion_*/. External Matbench Discovery prediction files are not redistributed; fetch_predictions.py downloads them by Figshare file id.",
   "upload_type": "software",
   "access_right": "open",
   "license": "MIT",
@@ -29,7 +29,7 @@
     },
     {
       "relation": "isSupplementedBy",
-      "identifier": "10.6084/m9.figshare.35276839",
+      "identifier": "10.6084/m9.figshare.35276839.v1",
       "resource_type": "dataset"
     },
     {

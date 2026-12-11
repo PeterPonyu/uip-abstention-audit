@@ -57,7 +57,7 @@ python analysis/reference_10k.py --data-root ~/mbd --draws 10000 --seed 20261210
 python analysis/summarise.py --results results --data-root ~/mbd --out results/summary
 python tables/make_tables.py --results results --secondary secondary --out tables
 python figures/make_figures.py --results results --out figures
-python figures/make_si_figure.py --results results --secondary secondary --out figures
+python figures/make_si_figures.py --results results --secondary secondary --out figures
 python figures/make_graphical_abstract.py --out figures
 ```
 
@@ -106,4 +106,4 @@ and openpyxl 3.1.5. Unit tests: `python -m pytest ../tests/test_budget_rules.py`
 
 - Code: Zenodo, [10.5281/zenodo.25059482](https://doi.org/10.5281/zenodo.25059482) (tag `v0.5.0`).
 - Result tables, bootstrap summaries, secondary tables and figure source data: Figshare,
-  [10.6084/m9.figshare.35276839](https://doi.org/10.6084/m9.figshare.35276839).
+  [10.6084/m9.figshare.35276839.v1](https://doi.org/10.6084/m9.figshare.35276839.v1).

@@ -19,7 +19,7 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 from matplotlib.colors import LinearSegmentedColormap, LogNorm, Normalize  # noqa: E402
 from matplotlib.lines import Line2D  # noqa: E402
-from matplotlib.patches import FancyArrowPatch, Patch, Rectangle  # noqa: E402
+from matplotlib.patches import Circle, FancyArrowPatch, FancyBboxPatch, Patch, Polygon, Rectangle  # noqa: E402
 
 MM = 1 / 25.4
 INK, DARK, GREY, MID, LIGHT, FAINT = "#1f1f1f", "#4d4d4d", "#8c8c8c", "#b5b5b5", "#dcdcdc", "#f2f2f2"
@@ -39,7 +39,7 @@ RFACE = {"count": INK, "coverage": "white", "own_half": GREY}
 REDGE = {"count": INK, "coverage": INK, "own_half": "#5e5e5e"}
 VIOLET = LinearSegmentedColormap.from_list(
     "violet", ["#f4f1fd", "#d3c9f7", "#a996ee", "#7c62e3", "#5338c4", "#33208a"])
-ARMS = [("MP-derived", "Materials Project-derived records"), ("extended", "Extended-data records")]
+ARMS = [("MP-derived", "MP-derived"), ("extended", "Extended data")]
 RECORD = {
     "allegro_mp": "Allegro MP", "alphanet_mp": "AlphaNet MP", "dpa3_v1_mptrj": "DPA3 v1 MPtrj",
     "dpa3_v2_mptrj": "DPA3 v2 MPtrj", "eqnorm_mptrj": "Eqnorm MPtrj", "eqv2_s_mp": "eqV2 S MP",
@@ -125,66 +125,222 @@ def load(results: Path) -> dict[str, pd.DataFrame]:
 # --------------------------------------------------------------------------------------------
 # Figure 1
 # --------------------------------------------------------------------------------------------
-def hull_schematic(ax):
-    ax.set_xlim(0, 1)
-    ax.set_ylim(-1.02, 0.66)
+def _mix(c: str, other: str, t: float) -> str:
+    a = [int(c[i:i + 2], 16) for i in (1, 3, 5)]
+    b = [int(other[i:i + 2], 16) for i in (1, 3, 5)]
+    return "#" + "".join(f"{round(x + (y - x) * t):02x}" for x, y in zip(a, b))
+
+
+def _light(c: str, t: float) -> str:
+    return _mix(c, "#ffffff", t)
+
+
+def _dark(c: str, t: float) -> str:
+    return _mix(c, "#000000", t)
+
+
+def crystal(ax, kind, cx, cy, r, z=3):
+    """Crystal glyph of one chemistry in a millimetre axes whose y axis points down."""
+    base = COLOR[kind]
+    if kind == "oxide":
+        t, b = (cx, cy - r), (cx, cy + r)
+        L, F = (cx - 0.95 * r, cy + 0.02 * r), (cx - 0.22 * r, cy + 0.30 * r)
+        R, B = (cx + 0.95 * r, cy - 0.02 * r), (cx + 0.22 * r, cy - 0.30 * r)
+        faces = [([t, B, R], _light(base, 0.15)), ([t, L, B], _light(base, 0.35)), ([t, L, F], _light(base, 0.45)),
+                 ([t, F, R], _light(base, 0.2)), ([b, L, F], _dark(base, 0.12)), ([b, F, R], _dark(base, 0.32))]
+    elif kind == "halide":
+        h, q = r, r / 2
+        faces = [([(cx, cy - h), (cx + h, cy - q), (cx, cy), (cx - h, cy - q)], _light(base, 0.4)),
+                 ([(cx - h, cy - q), (cx, cy), (cx, cy + h), (cx - h, cy + q)], base),
+                 ([(cx, cy), (cx + h, cy - q), (cx + h, cy + q), (cx, cy + h)], _dark(base, 0.25))]
+    elif kind == "intermetallic":
+        yt, hgt = cy - 0.45 * r, 0.85 * r
+        top = [(cx + 0.95 * r * np.cos(a), yt + 0.42 * r * np.sin(a)) for a in np.arange(6) * np.pi / 3]
+        front = sorted([p for p in top if p[1] >= yt - 1e-9], key=lambda p: p[0])
+        faces = [([(x1, y1), (x2, y2), (x2, y2 + hgt), (x1, y1 + hgt)],
+                  _dark(base, 0.12 + 0.2 * (x1 > cx - 0.05 * r))) for (x1, y1), (x2, y2) in zip(front[:-1], front[1:])]
+        faces.append((top, _light(base, 0.35)))
+    elif kind == "chalcogenide":
+        t, l_, f, rr = (cx, cy - r), (cx - r, cy + 0.6 * r), (cx + 0.1 * r, cy + 0.85 * r), (cx + r, cy + 0.45 * r)
+        faces = [([t, l_, f], _light(base, 0.15)), ([t, f, rr], _dark(base, 0.22))]
+    elif kind == "pnictide":
+        a, b, c = (cx - r, cy - 0.35 * r), (cx + 0.1 * r, cy - 0.15 * r), (cx + 0.55 * r, cy - 0.75 * r)
+        hgt = 1.1 * r
+        faces = [([a, b, (b[0], b[1] + hgt), (a[0], a[1] + hgt)], base),
+                 ([b, c, (c[0], c[1] + hgt), (b[0], b[1] + hgt)], _dark(base, 0.25)), ([a, b, c], _light(base, 0.4))]
+    else:
+        p = [(cx, cy - r), (cx + 0.8 * r, cy - 0.15 * r), (cx, cy + r), (cx - 0.8 * r, cy - 0.15 * r)]
+        mid = (cx, cy - 0.05 * r)
+        faces = [(p, base), ([p[0], p[1], mid], _light(base, 0.4)), ([p[0], p[3], mid], _light(base, 0.15)),
+                 ([p[2], p[1], mid], _dark(base, 0.25))]
+    for pts, col in faces:
+        ax.add_patch(Polygon(pts, closed=True, fc=col, ec="white", lw=0.25, joinstyle="round", zorder=z))
+
+
+def chip(ax, cx, cy, s, colour, z=3):
+    """A potential: a processor chip carrying a small graph."""
+    for k in range(4):
+        u = cx - 0.33 * s + k * 0.22 * s
+        v = cy - 0.33 * s + k * 0.22 * s
+        for x1, y1, x2, y2 in ((u, cy - 0.5 * s, u, cy - 0.66 * s), (u, cy + 0.5 * s, u, cy + 0.66 * s),
+                               (cx - 0.5 * s, v, cx - 0.66 * s, v), (cx + 0.5 * s, v, cx + 0.66 * s, v)):
+            ax.plot([x1, x2], [y1, y2], color=colour, lw=1.1, solid_capstyle="butt", zorder=z)
+    ax.add_patch(FancyBboxPatch((cx - s / 2, cy - s / 2), s, s, boxstyle=f"round,pad=0,rounding_size={0.16 * s}",
+                                fc=colour, ec="none", zorder=z + 0.1))
+    nodes = np.array([(-0.24, -0.2), (0.22, -0.26), (0.27, 0.16), (-0.18, 0.25), (0.02, 0.0)]) * s + (cx, cy)
+    for i, j in ((0, 4), (1, 4), (2, 4), (3, 4), (0, 1), (1, 2), (2, 3), (3, 0)):
+        ax.plot(*zip(nodes[i], nodes[j]), color="white", lw=0.6, alpha=0.9, zorder=z + 0.2)
+    for k, (x, y) in enumerate(nodes):
+        ax.add_patch(Circle((x, y), 0.075 * s if k < 4 else 0.1 * s, fc=COLOR["chalcogenide"] if k == 4 else "white",
+                            ec="none", zorder=z + 0.3))
+
+
+def chevron(ax, x, y):
+    ax.add_patch(Polygon([(x - 0.8, y - 2.0), (x + 1.0, y), (x - 0.8, y + 2.0), (x - 0.2, y)], closed=True, fc=MID,
+                         ec="none"))
+
+
+def rule_strip(ax, x0, y0, rule, name):
+    """One budget rule on two confidence rankings: oxide calls (short row) and halide calls (long row)."""
+    p, rad = 1.42, 0.52
+    ax.plot(x0 + 0.8, y0, marker=RMARK[rule], ms=4.0, mfc=RFACE[rule], mec=REDGE[rule], mew=0.7, ls="none")
+    ax.text(x0 + 2.4, y0, name, fontsize=8, va="center", ha="left")
+    if rule == "coverage":                       # all structures ranked; calls coloured, other structures grey
+        rows = [("oxide", [0, 2, 3, 6, 9, 11, 14, 16], 18), ("halide", [0, 1, 2, 4, 5, 7, 8, 10, 11, 13, 15, 17], 18)]
+        keep = [9, 9]
+    else:
+        rows = [("oxide", list(range(8)), 8), ("halide", list(range(18)), 18)]
+        keep = [4, 4] if rule == "count" else [4, 9]
+    for k, ((fam, calls, n), kept) in enumerate(zip(rows, keep)):
+        y = y0 + 2.55 + 2.25 * k
+        ax.add_patch(FancyBboxPatch((x0 + 0.8 - 0.85, y - 0.85), (kept - 1) * p + 1.7, 1.7,
+                                    boxstyle="round,pad=0,rounding_size=0.85", fc="#d3c9f7", ec="none", zorder=1))
+        for i in range(n):
+            col = COLOR[fam] if i in calls else "#c8c8c8"
+            if i >= kept:
+                col = _light(col, 0.55)
+            ax.add_patch(Circle((x0 + 0.8 + i * p, y), rad, fc=col, ec="none", zorder=2))
+
+
+def workflow(ax):
+    """Panel a: the analysis from benchmark structures to paired rule contrasts, in millimetres."""
+    ax.set_xlim(0, 180)
+    ax.set_ylim(34.5, 7.0)
     ax.axis("off")
-    hx, hy = np.array([0.02, 0.3, 0.68, 0.98]), np.array([0.02, -0.56, -0.5, 0.12])
-    ax.fill_between(hx, hy, -1.02, color=FAINT, lw=0, zorder=0)
-    ax.plot(hx, hy, color=INK, lw=1.3, zorder=2)
-    ax.scatter(hx, hy, s=12, color=INK, zorder=3)
-    # legend of the two point styles
-    ax.scatter([0.05], [0.58], s=20, facecolor="white", edgecolor=INK, lw=0.9)
-    ax.text(0.1, 0.58, "reference", fontsize=8.5, va="center")
-    ax.scatter([0.05], [0.44], s=20, color=MID, edgecolor=INK, lw=0.6)
-    ax.text(0.1, 0.44, "predicted", fontsize=8.5, va="center")
-    ax.plot([0.015, 0.085], [0.30, 0.30], color=INK, lw=1.3)
-    ax.text(0.1, 0.30, "reference hull", fontsize=8.5, va="center")
-    # a structure predicted below the hull: a stable call
-    xa = 0.5
-    hull_a = np.interp(xa, hx, hy)
-    ref_a, pred_a = hull_a + 0.34, hull_a - 0.24
-    ax.plot([xa - 0.1, xa - 0.1], [hull_a, ref_a], color=GREY, lw=0.8)
-    ax.plot([xa - 0.12, xa - 0.08], [ref_a, ref_a], color=GREY, lw=0.8)
-    ax.text(xa - 0.13, (hull_a + ref_a) / 2, r"$h_{\mathrm{ref}}$", ha="right", va="center", fontsize=9)
-    ax.add_patch(FancyArrowPatch((xa, ref_a - 0.04), (xa, pred_a + 0.045), arrowstyle="-|>", lw=0.9,
-                                 color=INK, mutation_scale=7, zorder=3))
-    ax.text(xa + 0.03, ref_a - 0.14, r"$\Delta E$", ha="left", va="center", fontsize=9)
-    ax.scatter([xa], [ref_a], s=20, facecolor="white", edgecolor=INK, lw=0.9, zorder=4)
-    ax.scatter([xa], [pred_a], s=22, color=COLOR["oxide"], edgecolor=INK, lw=0.6, zorder=4)
-    ax.plot([xa + 0.07, xa + 0.07], [hull_a, pred_a], color=COLOR["oxide"], lw=1.8, solid_capstyle="butt")
-    ax.text(xa + 0.1, hull_a - 0.1, r"$\hat h<0$", ha="left", va="center", fontsize=9)
-    ax.text(xa - 0.47, pred_a - 0.2, r"stable call, confidence $|\hat h|$", ha="left", va="center", fontsize=8.5)
-    # a structure that stays above the hull: no call
-    xb = 0.86
-    hull_b = np.interp(xb, hx, hy)
-    ref_b, pred_b = hull_b + 0.44, hull_b + 0.22
-    ax.scatter([xb], [ref_b], s=20, facecolor="white", edgecolor=INK, lw=0.9, zorder=4)
-    ax.add_patch(FancyArrowPatch((xb, ref_b - 0.035), (xb, pred_b + 0.04), arrowstyle="-|>", lw=0.9,
-                                 color=INK, mutation_scale=6, zorder=3))
-    ax.scatter([xb], [pred_b], s=22, color=MID, edgecolor=INK, lw=0.6, zorder=4)
-    ax.text(xb - 0.05, pred_b, r"$\hat h>0$", ha="right", va="center", fontsize=9)
+    tag = dict(fontsize=8.5, ha="center", va="baseline", color=INK)
+    ty1, ty2 = 30.6, 33.9
+
+    # 1 crystals of the benchmark
+    kinds = ["intermetallic", "oxide", "halide", "pnictide", "chalcogenide", "other", "halide", "intermetallic",
+             "oxide", "other"]
+    spots = [(5.0, 11.6), (10.0, 11.0), (15.0, 11.8), (2.6, 16.6), (7.6, 16.2), (12.6, 16.8), (17.2, 16.3),
+             (5.2, 21.4), (10.2, 21.2), (15.2, 21.6)]
+    for kind, (x, y) in zip(kinds, spots):
+        crystal(ax, kind, x, y, 1.95)
+    ax.text(9.9, ty1, "256,963", **tag)
+    ax.text(9.9, ty2, "crystals", **tag)
+    chevron(ax, 20.6, 16.5)
+
+    # 2 published potentials
+    for k, col in enumerate(("#d3c9f7", "#a996ee")):
+        off = 2.0 - k * 1.0
+        ax.add_patch(FancyBboxPatch((25.0 + off, 11.0 - off), 10.4, 10.4, boxstyle="round,pad=0,rounding_size=1.7",
+                                    fc=col, ec="none", zorder=1))
+    chip(ax, 30.2, 16.2, 10.4, "#5338c4")
+    ax.text(30.6, ty1, "36", **tag)
+    ax.text(30.6, ty2, "potentials", **tag)
+    chevron(ax, 40.6, 16.5)
+
+    # 3 signed hull margin
+    hx, hy = np.array([43.6, 48.4, 63.0, 68.2]), np.array([10.6, 21.4, 22.4, 11.4])
+    ax.fill_between(hx, hy, 26.0, color=FAINT, lw=0, zorder=0)
+    ax.plot(hx, hy, color=INK, lw=1.0, zorder=2)
+    ax.scatter(hx, hy, s=6, color=INK, zorder=3)
+    xa = 58.4
+    hull_a = float(np.interp(xa, hx, hy))
+    ref_a, pred_a = hull_a - 5.0, hull_a + 3.4
+    ax.plot([xa - 1.6, xa - 1.6], [hull_a, ref_a], color=GREY, lw=0.7)
+    ax.plot([xa - 2.1, xa - 1.1], [ref_a, ref_a], color=GREY, lw=0.7)
+    ax.text(xa - 2.4, (hull_a + ref_a) / 2, r"$h_{\mathrm{ref}}$", ha="right", va="center", fontsize=8.5)
+    ax.add_patch(FancyArrowPatch((xa, ref_a + 0.7), (xa, pred_a - 0.75), arrowstyle="-|>", lw=0.8, color=INK,
+                                 mutation_scale=5.5, zorder=3))
+    ax.text(xa + 0.9, ref_a + 1.4, r"$\Delta E$", ha="left", va="center", fontsize=8.5)
+    ax.scatter([xa], [ref_a], s=14, facecolor="white", edgecolor=INK, lw=0.8, zorder=4)
+    ax.scatter([xa], [pred_a], s=15, color=COLOR["oxide"], edgecolor=INK, lw=0.5, zorder=4)
+    ax.plot([xa + 1.5, xa + 1.5], [hull_a, pred_a], color=COLOR["oxide"], lw=1.6, solid_capstyle="butt")
+    ax.text(xa + 2.2, pred_a - 0.5, r"$\hat h<0$", ha="left", va="center", fontsize=8.5)
+    ax.text(55.9, ty1, "signed", **tag)
+    ax.text(55.9, ty2, "hull margin", **tag)
+    chevron(ax, 71.2, 16.5)
+
+    # 4 three budget rules cut each chemistry's confidence ranking
+    for k, (rule, name) in enumerate((("count", "common count"), ("coverage", "matched coverage"),
+                                      ("own_half", "own half"))):
+        rule_strip(ax, 73.6, 9.0 + 8.55 * k, rule, name)
+    chevron(ax, 102.6, 16.5)
+
+    # 5 gains along the ranking
+    ax.plot([106.2, 106.2, 128.6], [9.0, 25.4, 25.4], color=GREY, lw=0.6)
+    u = np.linspace(0.02, 1, 60)
+    y_of = lambda prec: 25.4 - (prec - 0.5) / 0.52 * 15.6  # noqa: E731
+    x_of = lambda v: 107.4 + v * 20.6  # noqa: E731
+    p_ha = 1.0 - 0.14 * u ** 2
+    p_ox = 0.79 + 0.1 * np.sin(np.pi * u) - 0.26 * np.exp(-u / 0.07)
+    for fam, prec in (("halide", p_ha), ("oxide", p_ox)):
+        ax.plot(x_of(u), y_of(prec), color=COLOR[fam], lw=1.2, zorder=2)
+        for v, filled in ((1.0, False), (0.5, True)):
+            pv = np.interp(v, u, prec)
+            ax.plot(x_of(v), y_of(pv), marker="o", ms=3.6, mfc=COLOR[fam] if filled else "white", mec=COLOR[fam],
+                    mew=0.8, ls="none", zorder=3)
+    ax.text(117.4, ty1, "precision,", **tag)
+    ax.text(117.4, ty2, "DAF gains", **tag)
+    chevron(ax, 132.0, 16.5)
+
+    # 6 paired bootstrap over prototype clusters
+    rng = np.random.default_rng(3)
+    for cx_, cy_, n in ((138.0, 12.4, 3), (145.4, 11.6, 2), (140.6, 19.6, 4), (147.6, 18.4, 3)):
+        ax.add_patch(Circle((cx_, cy_), 2.35, fc="white", ec=GREY, lw=0.6, ls=(0, (2, 1.4)), zorder=1))
+        for _ in range(n):
+            ang, rad_ = rng.uniform(0, 2 * np.pi), rng.uniform(0.3, 1.3)
+            ax.add_patch(Circle((cx_ + rad_ * np.cos(ang), cy_ + rad_ * np.sin(ang)), 0.48, fc=DARK, ec="none",
+                                zorder=2))
+    ax.add_patch(FancyArrowPatch((151.0, 21.4), (150.6, 10.8), connectionstyle="arc3,rad=0.45", arrowstyle="-|>",
+                                 lw=0.8, color=INK, mutation_scale=5.5))
+    ax.text(143.2, ty1, "paired", **tag)
+    ax.text(143.2, ty2, "bootstrap", **tag)
+    chevron(ax, 155.6, 16.5)
+
+    # 7 oxide-halide contrasts of two rules, with their paired difference
+    ax.plot([169.0, 169.0], [9.0, 25.4], color=GREY, lw=0.6, ls=(0, (2, 2)))
+    for rule, x, lo, hi, y in (("count", 174.8, 172.0, 177.4, 12.6), ("coverage", 162.8, 160.0, 165.8, 20.6)):
+        ax.plot([lo, hi], [y, y], color=INK, lw=0.8)
+        ax.plot(x, y, marker=RMARK[rule], ms=4.2, mfc=RFACE[rule], mec=REDGE[rule], mew=0.8, ls="none")
+    ax.add_patch(FancyArrowPatch((164.0, 18.6), (173.4, 14.4), arrowstyle="<|-|>", lw=0.7, color=GREY,
+                                 mutation_scale=5.0, connectionstyle="arc3,rad=-0.25"))
+    ax.text(169.0, ty1, "oxide − halide", **tag)
+    ax.text(169.0, ty2, "contrasts", **tag)
 
 
 def figure1(D, out):
-    cv = Canvas(180, 117)
+    cv = Canvas(180, 146.5)
     src = {}
     ref = D["baseline"]
     ref = ref[(ref.arm == "reference") & (ref.population == "all")]
     mace = ref[ref.model == "mace"].set_index("family").reindex(FAM)
 
-    cv.head(0, 4, "a", "Signed hull margin")
-    hull_schematic(cv.ax(0, 7.5, 34, 47))
+    cv.head(0, 4, "a", "Study workflow")
+    workflow(cv.ax(0, 7.0, 180, 27.5))
 
-    top, rowh = 13.5, 5.2
+    y1 = 40.5
+    top, rowh = 46.6, 5.2
     H = rowh * 6
-    lab_r = 54.5
+    lab_r = 19.0
     for i, f in enumerate(FAM):
         yc = top + rowh * (i + 0.5)
         cv.text(lab_r, yc, FULL[f], ha="right", va="center", fontsize=8.5)
     # b structures
-    cv.head(55, 4, "b", "Structures")
-    ax = cv.ax(56, top, 19.5, H)
+    cv.head(0, y1, "b", "Structures")
+    ax = cv.ax(20, top, 26, H)
     n = mace.structures / 1000
     ax.barh(range(6), n, height=0.62, color=[COLOR[f] for f in FAM], lw=0)
     rows_axis(ax, 6)
@@ -193,8 +349,8 @@ def figure1(D, out):
     ax.set_xlabel("thousands")
     src["b"] = pd.DataFrame(dict(chemistry=FAM, structures=mace.structures.to_numpy()))
     # c stable fraction
-    cv.head(78.5, 4, "c", "Stable fraction")
-    ax = cv.ax(79.5, top, 22, H)
+    cv.head(49, y1, "c", "Stable fraction")
+    ax = cv.ax(50, top, 26, H)
     ax.barh(range(6), mace.base_rate, height=0.62, color=[COLOR[f] for f in FAM], lw=0)
     rows_axis(ax, 6)
     ax.set_xlim(0, 0.3)
@@ -205,11 +361,11 @@ def figure1(D, out):
     # d, e heat maps
     calls = ref.pivot(index="family", columns="model", values="calls").reindex(index=FAM, columns=MODELS)
     auroc = ref.pivot(index="family", columns="model", values="auroc_calls").reindex(index=FAM, columns=MODELS)
-    for letter, x0, title, mat, norm, fmt in (
-            ("d", 106.5, "Predicted-stable calls", calls, LogNorm(2000, 40000), lambda v: f"{v:,.0f}"),
-            ("e", 150.5, "Ranking AUROC", auroc, Normalize(0.55, 0.85), lambda v: f"{v:.2f}")):
-        cv.head(x0 - 1, 4, letter, title)
-        ax = cv.ax(x0, top, 40.5 if letter == "d" else 29.5, H)
+    for letter, x0, w, title, mat, norm, fmt in (
+            ("d", 83.0, 47.0, "Predicted-stable calls", calls, LogNorm(2000, 40000), lambda v: f"{v:,.0f}"),
+            ("e", 134.0, 46.0, "Ranking AUROC", auroc, Normalize(0.55, 0.85), lambda v: f"{v:.2f}")):
+        cv.head(x0 - 1, y1, letter, title)
+        ax = cv.ax(x0, top, w, H)
         ax.imshow(mat.to_numpy(), cmap=VIOLET, norm=norm, aspect="auto")
         for i in range(6):
             for j in range(4):
@@ -217,8 +373,7 @@ def figure1(D, out):
                 dark = norm(v) > 0.6
                 ax.text(j, i, fmt(v), ha="center", va="center", fontsize=8, color="white" if dark else INK)
         ax.set_xticks(range(4))
-        ax.set_xticklabels([MNAME[m] for m in MODELS], fontsize=8, rotation=30, ha="left",
-                           rotation_mode="anchor")
+        ax.set_xticklabels([MNAME[m] for m in MODELS], fontsize=8)
         ax.xaxis.tick_top()
         ax.tick_params(length=0, pad=1.5)
         ax.set_yticks([])
@@ -231,7 +386,7 @@ def figure1(D, out):
         src[letter] = mat.reset_index().rename(columns={"family": "chemistry"})
 
     # Row 2: rule depths and precision curves (MACE)
-    y2 = 59
+    y2 = top + H + 12.0
     cv.head(0, y2, "f", "Shortlist depth by rule, MACE")
     cv.head(71, y2, "g", "Precision of the kept calls, MACE")
     cv.head(129, y2, "h", "Same calls in DAF, MACE")
@@ -242,7 +397,7 @@ def figure1(D, out):
     cv.key(19.5, y2 + 1.8, handles, [RLABEL[r] for r in RULES] + ["loose", "tight", "oxide", "halide"])
     end = D["endpoints"]
     end = end[(end.arm == "reference") & (end.population == "all") & (end.model == "mace")]
-    top2, blk = 67.5, 6.6
+    top2, blk = y2 + 8.5, 6.6
     ax = cv.ax(20.5, top2, 45, blk * 6)
     rows = []
     for i, f in enumerate(FAM):
@@ -305,7 +460,7 @@ def figure1(D, out):
 # Figure 2
 # --------------------------------------------------------------------------------------------
 def figure2(D, out):
-    cv = Canvas(180, 183)
+    cv = Canvas(180, 173.2)
     src = {}
     con, dif = D["contrasts"], D["rule_differences"]
     oh = con[(con.arm == "reference") & (con.population == "all") & (con.left == "oxide") & (con.right == "halide")]
@@ -561,7 +716,7 @@ def figure2(D, out):
 # Figure 3
 # --------------------------------------------------------------------------------------------
 def figure3(D, out):
-    cv = Canvas(180, 168)
+    cv = Canvas(180, 163.2)
     src = {}
     con, dif, um = D["contrasts"], D["rule_differences"], D["u_mechanism"]
     oh = con[(con.population == "all") & (con.left == "oxide") & (con.right == "halide") & (con.arm != "reference")]
@@ -592,7 +747,7 @@ def figure3(D, out):
         return lo - pad * (hi - lo), hi + pad * (hi - lo)
 
     for yy, title in headers.items():
-        cv.text(0, top + unit * (yy + 0.62), title, ha="left", va="center", fontsize=8.5, fontweight="bold")
+        cv.text(0, top + unit * (yy + 0.5), title, ha="left", va="center", fontsize=8.5, fontweight="bold")
     for r in order:
         cv.text(25.5, top + unit * (ypos[r] + 0.5), RECORD[r], ha="right", va="center", fontsize=8)
     cv.head(0, 4, "a", "Oxide − halide, DAF")

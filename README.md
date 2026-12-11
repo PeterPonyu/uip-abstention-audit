@@ -17,7 +17,7 @@ the article's manifests.
 
 - Code archive of this version: [10.5281/zenodo.25059482](https://doi.org/10.5281/zenodo.25059482)
 - All versions: [10.5281/zenodo.21130294](https://doi.org/10.5281/zenodo.21130294)
-- Result tables and figure source data: [10.6084/m9.figshare.35276839](https://doi.org/10.6084/m9.figshare.35276839)
+- Result tables and figure source data: [10.6084/m9.figshare.35276839.v1](https://doi.org/10.6084/m9.figshare.35276839.v1)
 
 ## Earlier analysis records
 

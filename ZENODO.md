@@ -12,7 +12,7 @@ Concept DOI (all versions): <https://doi.org/10.5281/zenodo.21130294>
 
 Version 0.5.0 is the code archive of the article *Candidate-budget rules decide which chemistry gains
 most from abstention in machine-learning crystal stability screening*. Its result tables and figure
-source data are at Figshare, <https://doi.org/10.6084/m9.figshare.35276839>.
+source data are at Figshare, <https://doi.org/10.6084/m9.figshare.35276839.v1>.
 
 ## Release procedure
 

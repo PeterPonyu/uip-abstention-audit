@@ -16,7 +16,7 @@ budget_rules/expected/reference_10k_manifest.json
 budget_rules/fetch_predictions.py
 budget_rules/figures/make_figures.py
 budget_rules/figures/make_graphical_abstract.py
-budget_rules/figures/make_si_figure.py
+budget_rules/figures/make_si_figures.py
 budget_rules/prediction_sources.json
 budget_rules/roster.json
 budget_rules/tables/make_tables.py
