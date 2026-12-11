@@ -101,8 +101,11 @@ def main():
     a.out.mkdir(parents=True, exist_ok=True)
     roster = json.loads(a.roster.read_text())
     sets = [(m, "reference", a.data_root / "mt_uip" / f"{m}_pred.csv") for m in REFERENCE]
-    sets += [(m, "MP-derived", a.data_root / "mt_uip_roster25" / f"{m}_pred.csv") for m in roster["MP_arm"]["models"]]
-    sets += [(m, "extended", a.data_root / "mt_uip_roster25" / f"{m}_pred.csv") for m in roster["OMat_arm"]["models"]]
+    mp_arm = set(roster["MP_arm"]["models"])
+    order = roster.get("run_order", roster["MP_arm"]["models"] + roster["OMat_arm"]["models"])
+    assert sorted(order) == sorted(roster["MP_arm"]["models"] + roster["OMat_arm"]["models"])
+    sets += [(m, "MP-derived" if m in mp_arm else "extended", a.data_root / "mt_uip_roster25" / f"{m}_pred.csv")
+             for m in order]
     inputs = {E.WBM_FILE: E.sha256(a.data_root / E.WBM_FILE)}
     inputs.update({str(p.relative_to(a.data_root)): E.sha256(p) for _, _, p in sets})
     tasks = [(m, arm, str(p), a.draws, a.seed, i) for i, (m, arm, p) in enumerate(sets)]

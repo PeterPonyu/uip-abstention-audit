@@ -1,5 +1,39 @@
 {
-  "description": "The 32 additional Matbench Discovery prediction records analysed besides CHGNet, M3GNet, MACE and Orb. MP_arm: trained on Materials Project data only; OMat_arm: with additional Open Materials, Alexandria or OpenLAM data.",
+  "description": "The 32 additional Matbench Discovery prediction records analysed besides CHGNet, M3GNet, MACE and Orb. MP_arm: trained on MPtrj only; OMat_arm: trained with additional data (OMat24, sAlex, Alexandria, OpenLAM or the MatterSim set). training_sets follow the Matbench Discovery model metadata. run_order fixes the order, and with it the random-number stream, of the records.",
+  "run_order": [
+    "allegro_mp",
+    "alphanet_mp",
+    "dpa3_v1_mptrj",
+    "dpa3_v2_mptrj",
+    "eqnorm_mptrj",
+    "eqv2_s_mp",
+    "esen_mp",
+    "grace_2l_mptrj",
+    "hienet",
+    "matris_10m_mp",
+    "matris_mptrj",
+    "mattersim",
+    "nequip_mp",
+    "nequix_mp",
+    "sevennet_0",
+    "sevennet_l3i5",
+    "allegro_oam",
+    "alphanet_oma",
+    "dpa31_ft",
+    "dpa3_v1_openlam",
+    "dpa3_v2_openlam",
+    "eqv2_m_omat",
+    "esen_oam",
+    "grace_1l_oam",
+    "grace_2l_oam",
+    "grace_2l_oam_l",
+    "grace_3l_oam",
+    "mace_mpa",
+    "matris_oam",
+    "nequip_oam",
+    "nequip_oam_xl",
+    "orb_v3"
+  ],
   "MP_arm": {
     "models": [
       "allegro_mp",
@@ -13,7 +47,6 @@
       "hienet",
       "matris_10m_mp",
       "matris_mptrj",
-      "mattersim",
       "nequip_mp",
       "nequix_mp",
       "sevennet_0",
@@ -35,9 +68,136 @@
       "grace_3l_oam",
       "mace_mpa",
       "matris_oam",
+      "mattersim",
       "nequip_oam",
       "nequip_oam_xl",
       "orb_v3"
+    ]
+  },
+  "training_sets": {
+    "allegro_mp": [
+      "MPtrj"
+    ],
+    "allegro_oam": [
+      "MPtrj",
+      "OMat24",
+      "sAlex"
+    ],
+    "alphanet_mp": [
+      "MPtrj"
+    ],
+    "alphanet_oma": [
+      "MPtrj",
+      "OMat24",
+      "sAlex"
+    ],
+    "dpa31_ft": [
+      "MPtrj",
+      "sAlex",
+      "OpenLAM"
+    ],
+    "dpa3_v1_mptrj": [
+      "MPtrj"
+    ],
+    "dpa3_v1_openlam": [
+      "OpenLAM"
+    ],
+    "dpa3_v2_mptrj": [
+      "MPtrj"
+    ],
+    "dpa3_v2_openlam": [
+      "OpenLAM"
+    ],
+    "eqnorm_mptrj": [
+      "MPtrj"
+    ],
+    "eqv2_m_omat": [
+      "MPtrj",
+      "OMat24",
+      "sAlex"
+    ],
+    "eqv2_s_mp": [
+      "MPtrj"
+    ],
+    "esen_mp": [
+      "MPtrj"
+    ],
+    "esen_oam": [
+      "MPtrj",
+      "OMat24",
+      "sAlex"
+    ],
+    "grace_1l_oam": [
+      "MPtrj",
+      "OMat24",
+      "sAlex"
+    ],
+    "grace_2l_mptrj": [
+      "MPtrj"
+    ],
+    "grace_2l_oam": [
+      "MPtrj",
+      "OMat24",
+      "sAlex"
+    ],
+    "grace_2l_oam_l": [
+      "MPtrj",
+      "OMat24",
+      "sAlex"
+    ],
+    "grace_3l_oam": [
+      "MPtrj",
+      "OMat24",
+      "sAlex"
+    ],
+    "hienet": [
+      "MPtrj"
+    ],
+    "mace_mpa": [
+      "MPtrj",
+      "sAlex"
+    ],
+    "matris_10m_mp": [
+      "MPtrj"
+    ],
+    "matris_mptrj": [
+      "MPtrj"
+    ],
+    "matris_oam": [
+      "MPtrj",
+      "OMat24",
+      "sAlex"
+    ],
+    "mattersim": [
+      "MatterSim"
+    ],
+    "nequip_mp": [
+      "MPtrj"
+    ],
+    "nequip_oam": [
+      "MPtrj",
+      "OMat24",
+      "sAlex"
+    ],
+    "nequip_oam_xl": [
+      "MPtrj",
+      "OMat24",
+      "sAlex"
+    ],
+    "nequix_mp": [
+      "MPtrj"
+    ],
+    "orb_v3": [
+      "MPtrj",
+      "Orb-LINUS",
+      "Alex",
+      "OMat24"
+    ],
+    "sevennet_0": [
+      "MPtrj"
+    ],
+    "sevennet_l3i5": [
+      "MPtrj"
     ]
   }
 }

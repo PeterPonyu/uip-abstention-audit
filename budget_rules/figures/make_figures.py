@@ -18,8 +18,10 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 from matplotlib.colors import LinearSegmentedColormap, LogNorm, Normalize  # noqa: E402
+from matplotlib.legend_handler import HandlerTuple  # noqa: E402
 from matplotlib.lines import Line2D  # noqa: E402
 from matplotlib.patches import Circle, FancyArrowPatch, FancyBboxPatch, Patch, Polygon, Rectangle  # noqa: E402
+from matplotlib.ticker import FuncFormatter, ScalarFormatter  # noqa: E402
 
 MM = 1 / 25.4
 INK, DARK, GREY, MID, LIGHT, FAINT = "#1f1f1f", "#4d4d4d", "#8c8c8c", "#b5b5b5", "#dcdcdc", "#f2f2f2"
@@ -37,9 +39,10 @@ RLABEL = {"count": "common count", "coverage": "matched coverage", "own_half": "
 RMARK = {"count": "o", "coverage": "s", "own_half": "^"}
 RFACE = {"count": INK, "coverage": "white", "own_half": GREY}
 REDGE = {"count": INK, "coverage": INK, "own_half": "#5e5e5e"}
+TFACE = {"count": INK, "coverage": INK, "own_half": GREY}     # tight endpoints in Fig. 1 (loose ones are open)
 VIOLET = LinearSegmentedColormap.from_list(
     "violet", ["#f4f1fd", "#d3c9f7", "#a996ee", "#7c62e3", "#5338c4", "#33208a"])
-ARMS = [("MP-derived", "MP-derived"), ("extended", "Extended data")]
+ARMS = [("MP-derived", "MPtrj only"), ("extended", "Extended data")]
 RECORD = {
     "allegro_mp": "Allegro MP", "alphanet_mp": "AlphaNet MP", "dpa3_v1_mptrj": "DPA3 v1 MPtrj",
     "dpa3_v2_mptrj": "DPA3 v2 MPtrj", "eqnorm_mptrj": "Eqnorm MPtrj", "eqv2_s_mp": "eqV2 S MP",
@@ -90,7 +93,21 @@ class Canvas:
                               ncol=ncol or len(handles), frameon=False, borderaxespad=0, borderpad=0, **opts)
         return leg
 
+    def after(self, artist, gap=2.0):
+        """(x, y) in mm just right of a drawn artist, at its vertical centre."""
+        bb = artist.get_window_extent(self.fig.canvas.get_renderer())
+        return bb.x1 / self.fig.dpi / MM + gap, self.h - (bb.y0 + bb.y1) / 2 / self.fig.dpi / MM
+
+    def below(self, artist, gap=1.0):
+        """y in mm just below a drawn artist."""
+        bb = artist.get_window_extent(self.fig.canvas.get_renderer())
+        return self.h - bb.y0 / self.fig.dpi / MM + gap
+
     def save(self, out: Path, name: str):
+        for ax in self.fig.axes:
+            for axis in (ax.xaxis, ax.yaxis):
+                if type(axis.get_major_formatter()) is ScalarFormatter:
+                    axis.set_major_formatter(FuncFormatter(lambda v, _: fmt_tick(v)))
         self.fig.savefig(out / f"{name}.pdf")
         self.fig.savefig(out / f"{name}.png", dpi=600)
         plt.close(self.fig)
@@ -261,7 +278,7 @@ def workflow(ax):
     ref_a, pred_a = hull_a - 5.0, hull_a + 3.4
     ax.plot([xa - 1.6, xa - 1.6], [hull_a, ref_a], color=GREY, lw=0.7)
     ax.plot([xa - 2.1, xa - 1.1], [ref_a, ref_a], color=GREY, lw=0.7)
-    ax.text(xa - 2.4, (hull_a + ref_a) / 2, r"$h_{\mathrm{ref}}$", ha="right", va="center", fontsize=8.5)
+    ax.text(xa - 2.4, (hull_a + ref_a) / 2, r"$h^{\mathrm{ref}}$", ha="right", va="center", fontsize=8.5)
     ax.add_patch(FancyArrowPatch((xa, ref_a + 0.7), (xa, pred_a - 0.75), arrowstyle="-|>", lw=0.8, color=INK,
                                  mutation_scale=5.5, zorder=3))
     ax.text(xa + 0.9, ref_a + 1.4, r"$\Delta E$", ha="left", va="center", fontsize=8.5)
@@ -390,11 +407,14 @@ def figure1(D, out):
     cv.head(0, y2, "f", "Shortlist depth by rule, MACE")
     cv.head(71, y2, "g", "Precision of the kept calls, MACE")
     cv.head(129, y2, "h", "Same calls in DAF, MACE")
-    handles = [rule_handle(r) for r in RULES] + [
-        Line2D([], [], ls="none", marker="o", ms=4.6, mfc="white", mec=INK, mew=0.8),
-        Line2D([], [], ls="none", marker="o", ms=4.6, mfc=INK, mec=INK),
-        Line2D([], [], color=COLOR["oxide"], lw=1.6), Line2D([], [], color=COLOR["halide"], lw=1.6)]
-    cv.key(19.5, y2 + 1.8, handles, [RLABEL[r] for r in RULES] + ["loose", "tight", "oxide", "halide"])
+    pairs = [tuple(Line2D([], [], ls="none", marker=RMARK[r], ms=4.6, mfc=face, mec=REDGE[r], mew=0.8)
+                   for face in ("white", TFACE[r])) for r in RULES]
+    leg = cv.key(19.5, y2 + 1.8, pairs, [RLABEL[r] for r in RULES], handlelength=2.0,
+                 handler_map={tuple: HandlerTuple(ndivide=None, pad=0.2)})
+    leg = cv.key(cv.after(leg, 3.0)[0], y2 + 1.8,
+                 [Line2D([], [], color=COLOR[f], lw=1.6) for f in ("oxide", "halide")], ["oxide", "halide"])
+    x, y = cv.after(leg, 4.5)
+    cv.text(x, y, "open, loose; filled, tight", va="center", fontsize=8.5)
     end = D["endpoints"]
     end = end[(end.arm == "reference") & (end.population == "all") & (end.model == "mace")]
     top2, blk = y2 + 8.5, 6.6
@@ -411,13 +431,12 @@ def figure1(D, out):
             lo, hi = e.loc[f"{r}_T", "calls"] / total, e.loc[f"{r}_L", "calls"] / total
             ax.plot([lo, hi], [yy, yy], color=REDGE[r], lw=0.9, zorder=2)
             ax.plot(hi, yy, marker=RMARK[r], ms=4.2, mfc="white", mec=REDGE[r], mew=0.8, ls="none", zorder=3)
-            ax.plot(lo, yy, marker=RMARK[r], ms=4.2, mfc=RFACE[r], mec=REDGE[r], mew=0.8, ls="none", zorder=3)
+            ax.plot(lo, yy, marker=RMARK[r], ms=4.2, mfc=TFACE[r], mec=REDGE[r], mew=0.8, ls="none", zorder=3)
             rows.append(dict(chemistry=f, rule=r, calls=total, loose_calls=e.loc[f"{r}_L", "calls"],
                              tight_calls=e.loc[f"{r}_T", "calls"], loose_share=hi, tight_share=lo))
     rows_axis(ax, 6)
     ax.set_xlim(0, 1.03)
-    ax.set_xticks([0, 0.25, 0.5, 0.75, 1])
-    ax.set_xticklabels(["0", "0.25", "0.5", "0.75", "1"])
+    ax.set_xticks([0, 0.5, 1])
     ax.set_xlabel("share of the chemistry's calls kept")
     src["f"] = pd.DataFrame(rows)
     cur = D["curves"]
@@ -438,7 +457,7 @@ def figure1(D, out):
                     val = e.loc[f"{r}_{s}", "precision"] / (base if metric == "daf" else 1)
                     ms = 3.4 if (r == "own_half" and f == "oxide") else 4.6
                     ax.plot(frac, val, marker=RMARK[r], ms=ms, ls="none", mec=REDGE[r], mew=0.8,
-                            mfc=RFACE[r] if filled else "white", zorder=4 if r == "own_half" else 3)
+                            mfc=TFACE[r] if filled else "white", zorder=4 if r == "own_half" else 3)
                     if letter == "g":
                         rows.append(dict(chemistry=f, rule=r, endpoint="tight" if filled else "loose", calls=y,
                                          share=frac, precision=val, daf=val / base))
@@ -446,8 +465,9 @@ def figure1(D, out):
         ax.set_ylim(*ylim)
         ax.set_yticks(yt)
         ax.set_xticks([0, 0.5, 1])
-        ax.set_xticklabels(["0", "0.5", "1"])
-        ax.set_xlabel("share of calls kept")
+        if letter == "g":                      # one x label centred under g and h
+            ax.set_xlabel("share of the chemistry's calls kept")
+            ax.xaxis.label.set_x((136 + 42 - x0) / 2 / 42)
         ax.set_ylabel("precision" if metric == "precision" else "DAF")
     src["g_h"] = pd.DataFrame(rows)
     src["g_h_curves"] = cur[cur.family.isin(["oxide", "halide"])][["family", "calls", "fraction", "hits",
@@ -486,14 +506,14 @@ def figure2(D, out):
                 fontsize=8.5)
         if r == "coverage":
             cv.text(0, yy, MNAME[m], ha="left", va="center", fontsize=8.5, fontweight="bold")
-    cv.head(0, 4, "a", "Oxide − halide, precision")
-    cv.head(61, 4, "b", "Oxide − halide, DAF")
-    cv.head(98.5, 4, "c", "Paired difference")
+    cv.head(0, 4, "a", "Oxide − halide, DAF")
+    cv.head(61, 4, "b", "Oxide − halide, precision")
+    cv.head(104.5, 4, "c", "Count − rule")
     cv.head(133, 4, "d", "DAF gain by chemistry")
     cv.key(27, 6.3, [rule_handle(r) for r in RULES], [RLABEL[r] for r in RULES])
     rows = []
-    for letter, x0, w, metric, xlim, xt in (("a", 27, 31, "precision", (-0.16, 0.12), [-0.1, 0, 0.1]),
-                                            ("b", 62, 33, "daf", (-1.1, 1.2), [-1, 0, 1])):
+    for letter, x0, w, metric, xlim, xt in (("a", 27, 31, "daf", (-1.1, 1.2), [-1, 0, 1]),
+                                            ("b", 62, 33, "precision", (-0.16, 0.12), [-0.1, 0, 0.1])):
         ax = cv.ax(x0, top, w, H)
         frame(ax)
         zero_line(ax)
@@ -507,23 +527,21 @@ def figure2(D, out):
         ax.set_xticks(xt)
         ax.set_xlabel("precision" if metric == "precision" else "DAF")
     src["a_b"] = pd.DataFrame(rows)
-    ax = cv.ax(100, top, 30, H)
+    ax = cv.ax(106, top, 25, H)
     frame(ax)
     zero_line(ax)
     rows = []
     for m in MODELS:
-        ax.plot(0, ypos[(m, "count")], marker="|", ms=5, color=GREY, ls="none")
         for r in ("coverage", "own_half"):
             row = ohd[(ohd.population == "all") & (ohd.model == m) & (ohd["first"] == "count")
                       & (ohd.second == r) & (ohd.metric == "daf")].iloc[0]
             y = ypos[(m, r)]
-            ax.plot([row.lower, row.upper], [y, y], color=INK, lw=0.9, solid_capstyle="butt")
-            ax.plot(row.observed, y, marker="D", ms=3.8, mfc=INK, mec=INK, ls="none")
+            ax.plot([row.lower, row.upper], [y, y], color=REDGE[r], lw=0.9, solid_capstyle="butt")
+            ax.plot(row.observed, y, marker=RMARK[r], ms=4.6, mfc=RFACE[r], mec=REDGE[r], mew=0.8, ls="none")
             rows.append(dict(model=m, difference=f"count - {r}", metric="daf", observed=row.observed,
                              median=row["median"], lower=row.lower, upper=row.upper))
     ax.set_xlim(-0.15, 1.75)
     ax.set_xticks([0, 0.5, 1, 1.5])
-    ax.set_xticklabels(["0", "0.5", "1", "1.5"])
     ax.set_xlabel("DAF")
     src["c"] = pd.DataFrame(rows)
     # d heat map: DAF gain of each chemistry, coloured by rank within the row
@@ -551,8 +569,6 @@ def figure2(D, out):
     ax.tick_params(length=0, pad=1.0)
     for s in ax.spines.values():
         s.set_visible(False)
-    for j, f in enumerate(FAM):
-        ax.add_patch(Rectangle((j - 0.32, n_units - 1 + 0.62), 0.64, 0.32, color=COLOR[f], lw=0, clip_on=False))
     src["d"] = pd.DataFrame(rows)
 
     # Row 2: local precision along the ranking, oxide vs halide
@@ -608,8 +624,7 @@ def figure2(D, out):
             tc, th = e.loc["coverage_T", ["calls", "hits"]]
             p_drop, p_keep = (lh - th) / (lc - tc), th / tc
             y = i - 0.17 + 0.34 * k
-            ax.add_patch(FancyArrowPatch((p_drop, y), (p_keep, y), arrowstyle="-|>", mutation_scale=6,
-                                         lw=1.0, color=COLOR[f], shrinkA=2.2, shrinkB=2.2, zorder=2))
+            ax.plot([p_drop, p_keep], [y, y], color=COLOR[f], lw=1.0, solid_capstyle="butt", zorder=2)
             ax.plot(p_drop, y, marker="o", ms=4.0, mfc="white", mec=COLOR[f], mew=0.9, ls="none", zorder=3)
             ax.plot(p_keep, y, marker="o", ms=4.0, mfc=COLOR[f], mec=COLOR[f], ls="none", zorder=3)
             rows.append(dict(model=m, chemistry=f, calls_90=lc, hits_90=lh, calls_50=tc, hits_50=th,
@@ -630,7 +645,7 @@ def figure2(D, out):
     ud = D["u_deciles"]
     ud = ud[ud.model.isin(MODELS)].copy()
     ud["precision"] = ud.hits / ud.calls
-    gt, gh, sh = y3 + 7.5, 20, 7.5
+    gt, gh, sh, sg = y3 + 7.5, 19, 7.5, 2.8          # precision axes, share axes, gap between them
     rows = []
     for k, m in enumerate(MODELS):
         x0 = mx0 + k * (mw + mgap)
@@ -650,7 +665,7 @@ def figure2(D, out):
         else:
             ax.set_yticklabels(["0", "0.5", "1"])
             ax.set_ylabel("precision")
-        bx = cv.ax(x0, gt + gh + 1.6, mw, sh)
+        bx = cv.ax(x0, gt + gh + sg, mw, sh)
         share = u.calls / (u.calls + o.calls)
         bx.bar(share.index, share, width=0.72, color=U_DARK, lw=0)
         bx.set_xlim(0.5, 10.5)
@@ -667,7 +682,7 @@ def figure2(D, out):
                              other_calls=o.calls[dcl], other_hits=o.hits[dcl], u_share=share[dcl],
                              u_precision=u.precision[dcl], other_precision=o.precision[dcl],
                              u_median_error=u.median_error[dcl], other_median_error=o.median_error[dcl]))
-    cv.text(mx0 + 2 * (mw + mgap) - mgap / 2, gt + gh + 1.6 + sh + 7.3,
+    cv.text(mx0 + 2 * (mw + mgap) - mgap / 2, gt + gh + sg + sh + 7.3,
             "confidence decile of oxide calls", ha="center", fontsize=9.5)
     src["g"] = pd.DataFrame(rows)
 
@@ -682,7 +697,7 @@ def figure2(D, out):
               ("U-metal oxides only", ["oxides_with_U_metals_only"]),
               ("one element removed", sorted(p for p in sel.population.unique() if p.startswith("without_"))),
               ("one round", [f"round_{i}" for i in range(1, 6)]), ("shuffled ranking", ["confidence_shuffled"])]
-    hh = gt + gh + 1.6 + sh - gt
+    hh = gh + sg + sh
     ax = cv.ax(148, gt, 31, hh)
     rows = []
     for i, (label, pops) in enumerate(groups):
@@ -752,7 +767,7 @@ def figure3(D, out):
         cv.text(25.5, top + unit * (ypos[r] + 0.5), RECORD[r], ha="right", va="center", fontsize=8)
     cv.head(0, 4, "a", "Oxide − halide, DAF")
     cv.head(68, 4, "b", "Oxide − halide, precision")
-    cv.head(111.5, 4, "c", "Paired difference")
+    cv.head(111.5, 4, "c", "Count − rule")
     cv.head(147.5, 4, "d", "Top oxide decile")
     cv.key(27, 6.4, [rule_handle(r) for r in RULES], [RLABEL[r] for r in RULES])
     rows = []
@@ -937,6 +952,7 @@ def figure3(D, out):
 
 
 def fmt_tick(v: float) -> str:
+    v = 0.0 if abs(v) < 1e-12 else v
     return ("%g" % v).replace("-", "−")
 
 

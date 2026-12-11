@@ -3,13 +3,16 @@
 Usage:
     python make_tables.py --results results --secondary secondary --out tables
 
-Values come from the result CSVs written by run_analysis.py and summarise.py; the architecture
-attribution of Supplementary Table S1 comes from secondary/model_attribution.csv.  Values are
-rounded for display only.
+Values come from the result CSVs written by run_analysis.py and summarise.py.  Supplementary
+Table S1 takes the arms and training sets from roster.json and the architecture references from
+secondary/model_attribution.csv; its citations resolve in the Supplementary References.  Values
+are rounded for display only.
 """
 from __future__ import annotations
 
 import argparse
+import itertools
+import json
 from pathlib import Path
 
 import numpy as np
@@ -22,6 +25,10 @@ CODE = dict(oxide="OX", intermetallic="IM", chalcogenide="CH", halide="HA", pnic
 RULES = ("count", "coverage", "own_half")
 RULE_NAME = dict(count="Common count", coverage="Matched coverage", own_half="Own half")
 FIGURE_SCRIPT = Path(__file__).resolve().parents[1] / "figures" / "make_figures.py"   # display names of records
+ROSTER = Path(__file__).resolve().parents[1] / "roster.json"
+DATA_ORDER = ("MPtrj", "OMat24", "sAlex", "Alex", "OpenLAM", "MatterSim", "Orb-LINUS")
+DATA_NAME = {"Orb-LINUS": "Orb"}
+CITE_OVERRIDE = {"eqnorm_mptrj": "eqnorm2025"}     # no publication; the model-owner repository
 
 
 def num(x: float, d: int, sign: bool = False) -> str:
@@ -118,21 +125,28 @@ def record_names(figure_script: Path) -> dict[str, str]:
     return {}
 
 
-def table_attribution(secondary: Path, figure_script: Path) -> str:
-    """Architecture attribution of the 32 records: two arms side by side, sources linked."""
+def table_attribution(secondary: Path, figure_script: Path, roster_file: Path) -> str:
+    """Training data and architecture reference of the 32 records, MPtrj-only arm beside the extended arm."""
     names = record_names(figure_script)
-    att = pd.read_csv(secondary / "model_attribution.csv").sort_values("record")
-    arms = [att[att.training_arm == "MP-derived"], att[att.training_arm != "MP-derived"]]
+    roster = json.loads(roster_file.read_text())
+    sets = roster["training_sets"]
+    att = pd.read_csv(secondary / "model_attribution.csv").set_index("record")
+    cite = {r: CITE_OVERRIDE.get(r) or att.loc[r, "architecture_reference"] for r in sets}
+    left, right = sorted(roster["MP_arm"]["models"]), sorted(roster["OMat_arm"]["models"])
+    assert all(sets[r] == ["MPtrj"] for r in left) and all(sets[r] != ["MPtrj"] for r in right)
 
-    def cell(r):
-        return rf"{names.get(r.record, r.record)} & \href{{{r.architecture_url}}}{{{r.architecture_source}}}"
+    def data(r):
+        return ", ".join(DATA_NAME.get(d, d) for d in sorted(sets[r], key=DATA_ORDER.index))
 
-    out = [r"\begin{tabular}{@{}llll@{}}", r"\toprule",
-           r"\multicolumn{2}{c}{MP-derived} & \multicolumn{2}{c}{Extended-data-derived}\\",
-           r"\cmidrule(lr){1-2}\cmidrule(l){3-4}",
-           r"Record & Architecture source & Record & Architecture source\\", r"\midrule"]
-    for a, b in zip(arms[0].itertuples(), arms[1].itertuples()):
-        out.append(cell(a) + " & " + cell(b) + r"\\")
+    out = [r"\begin{tabular}{@{}ll@{\hspace{16pt}}lll@{}}", r"\toprule",
+           rf"\multicolumn{{2}}{{@{{}}l}}{{MPtrj only ({len(left)})}} & "
+           rf"\multicolumn{{3}}{{l@{{}}}}{{Extended data ({len(right)})}}\\",
+           r"\cmidrule(r{10pt}){1-2}\cmidrule(l){3-5}",
+           r"Record & Ref. & Record & Training data & Ref.\\", r"\midrule"]
+    for a, b in itertools.zip_longest(left, right):
+        cells = [names[a], rf"\citep{{{cite[a]}}}"] if a else ["", ""]
+        cells += [names[b], data(b), rf"\citep{{{cite[b]}}}"] if b else ["", "", ""]
+        out.append(" & ".join(cells) + r"\\")
     out += [r"\bottomrule", r"\end{tabular}"]
     return "\n".join(out)
 
@@ -142,12 +156,13 @@ def main():
     ap.add_argument("--results", type=Path, required=True)
     ap.add_argument("--secondary", type=Path, required=True, help="folder with the secondary-analysis CSVs")
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--roster", type=Path, default=ROSTER, help="roster.json with arms and training sets")
     a = ap.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     s = a.results / "summary"
     write(a.out / "table1_contrasts.tex", table_contrasts(s))
     write(a.out / "table2_shortlists.tex", table_shortlists(s))
-    write(a.out / "supp_model_attribution.tex", table_attribution(a.secondary, FIGURE_SCRIPT))
+    write(a.out / "supp_model_attribution.tex", table_attribution(a.secondary, FIGURE_SCRIPT, a.roster))
 
 if __name__ == "__main__":
     main()

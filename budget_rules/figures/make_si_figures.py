@@ -30,8 +30,9 @@ from make_figures import (CODE, COLOR, DARK, FAINT, FAM, FULL, GREY, INK, MID, M
 OX_LIGHT = "#f3a68c"
 
 
-def heat(ax, values, colour_values, cmap, vmin, vmax, outline=None, fontsize=7.8, fmt=fmt2):
-    """Annotated heat map with one outlined cell per row (index in ``outline``)."""
+def heat(ax, values, colour_values, cmap, vmin, vmax, outline=None, fontsize=7.8, fmt=fmt2, inset=(0.08, 0.14)):
+    """Annotated heat map with one outlined cell per row (index in ``outline``), the outline inset by
+    ``inset`` (x, y) cell units so that it clears column markings drawn on the cell borders."""
     n, m = values.shape
     ax.imshow(colour_values, cmap=cmap, vmin=vmin, vmax=vmax, aspect="auto")
     for i in range(n):
@@ -40,7 +41,9 @@ def heat(ax, values, colour_values, cmap, vmin, vmax, outline=None, fontsize=7.8
             ax.text(j, i, fmt(values[i, j]), ha="center", va="center", fontsize=fontsize,
                     color="white" if c > 0.55 else INK)
         if outline is not None and outline[i] is not None:
-            ax.add_patch(Rectangle((outline[i] - 0.5, i - 0.5), 1, 1, fill=False, ec=INK, lw=1.0))
+            dx, dy = inset
+            ax.add_patch(Rectangle((outline[i] - 0.5 + dx, i - 0.5 + dy), 1 - 2 * dx, 1 - 2 * dy, fill=False,
+                                   ec=INK, lw=1.0))
     ax.set_xticks([])
     ax.set_yticks([])
     for s in ax.spines.values():
@@ -134,7 +137,7 @@ def panel_c(cv, sub: pd.DataFrame):
     out = forest(cv, ax, sub[sub.axis == "Formal valence"], classes, 0, 86, 39)
     ax.set_xlim(-3.3, 1.9)
     cv.key(18, 78.5, [Line2D([], [], color=c, marker="o", ms=4, lw=1.2) for _, c in classes],
-           ["mid (1.5–2.5]", "high (2.5–3.5]", "very high (>3.5)"], handlelength=1.2, columnspacing=0.8)
+           ["mid (1.5, 2.5]", "high (2.5, 3.5]", "very high (>3.5)"], handlelength=1.2, columnspacing=0.8)
     return out
 
 
@@ -167,16 +170,16 @@ def panel_e(cv, tail: pd.DataFrame):
     a2 = cv.ax(42, top, 24, h)
     for i, m in enumerate(MODELS):
         a2.plot([t.loc[m, "rmse_drop_worst1_row"], t.loc[m, "rmse_all"]], [i, i], color=MID, lw=1.2, zorder=1)
-        a2.plot(t.loc[m, "rmse_all"], i, "s", ms=4, mfc="white", mec=INK, mew=0.9, zorder=2)
-        a2.plot(t.loc[m, "rmse_drop_worst1_row"], i, "o", ms=4, color=INK, zorder=2)
+        a2.plot(t.loc[m, "rmse_all"], i, "s", ms=4.6, mfc="white", mec=INK, mew=0.9, zorder=2)
+        a2.plot(t.loc[m, "rmse_drop_worst1_row"], i, "o", ms=2.4, color=INK, zorder=3)
     rows_axis(a2, 4)
     a2.set_xscale("log")
     a2.set_xlim(0.05, 4)
     a2.set_xticks([0.1, 1])
     a2.set_xticklabels(["0.1", "1"])
     a2.set_xlabel("RMSE (eV atom$^{-1}$)")
-    cv.key(42, 141.2, [Line2D([], [], ls="none", marker="s", ms=4, mfc="white", mec=INK),
-                       Line2D([], [], ls="none", marker="o", ms=4, color=INK)], ["all rows", "row removed"],
+    cv.key(42, 141.2, [Line2D([], [], ls="none", marker="s", ms=4.6, mfc="white", mec=INK, mew=0.9),
+                       Line2D([], [], ls="none", marker="o", ms=2.4, color=INK)], ["all rows", "row removed"],
            handlelength=0.8, columnspacing=0.6)
     return t.reset_index()[["model", "share_of_sse_in_top1", "rmse_all", "rmse_drop_worst1_row"]]
 
@@ -283,9 +286,9 @@ def si_figure1(d, out):
              "own_half": "own half"}
     top, rh = y0 + 12.4, 3.45
     n = 2 * len(rules4)
-    mk = {"ci": dict(marker="o", ms=3.8, mfc=INK, mec=INK, mew=0.7),
-          "bh": dict(marker="D", ms=4.6, mfc="none", mec=INK, mew=0.8),
-          "holm": dict(marker="x", ms=3.8, mfc="none", mec=GREY, mew=1.1)}
+    mk = {"ci": dict(marker="o", ms=2.6, mfc=INK, mec=INK, mew=0.5, zorder=3),
+          "bh": dict(marker="D", ms=4.8, mfc="white", mec=INK, mew=0.8, zorder=2),
+          "holm": dict(marker="x", ms=3.8, mfc="none", mec=GREY, mew=1.1, zorder=4)}
     rows = []
     a1 = cv.ax(46, top, 60, n * rh)
     a2 = cv.ax(116, top, 62, n * rh)
@@ -305,14 +308,14 @@ def si_figure1(d, out):
                 xs = [v for _, v in vals]
                 ax.plot([min(xs), max(xs)], [y, y], color=LIGHT_LINE, lw=1.0, zorder=1)
                 for key, v in vals:
-                    ax.plot(v, y, ls="none", zorder=3, **mk[key])
+                    ax.plot(v, y, ls="none", **mk[key])
             rows.append(dict(rule=r, metric=metric, reference_cells=60, reference_ci_excludes_zero=int(a.ci_excludes_zero),
                              reference_bh=int(a.bh), reference_ci_excludes_zero_10000=int(t.ci_excludes_zero),
                              reference_holm_10000=int(t.holm), records_cells=480,
                              records_ci_excludes_zero=int(b.ci_excludes_zero), records_bh=int(b.bh),
                              shuffled_ci_excludes_zero=int(s.ci_excludes_zero.sum())))
     for ax, title, xlim, ticks in ((a1, "four reference potentials (60 pairs)", (26, 50), [30, 40, 50]),
-                                   (a2, "32 further potentials (480 pairs)", (330, 410), [340, 370, 400])):
+                                   (a2, "32 additional records (480 pairs)", (330, 410), [340, 370, 400])):
         for i in range(0, n, 4):
             ax.axhspan(i - 0.5, i + 1.5, color=FAINT, lw=0, zorder=0)
         rows_axis(ax, n)
@@ -360,7 +363,8 @@ def si_panel_a(cv, um, y0):
             ax.plot(b, i, "o", ms=4, mfc="white", mec=COLOR["oxide"], mew=1.0, zorder=3)
         n_u = int(round(x.false_top * x.u_share_false_top))
         axes[1].barh(i, n_u, height=0.56, color=U_DARK, lw=0)
-        axes[1].barh(i, x.false_top - n_u, left=n_u, height=0.56, color="#f3a68c", lw=0)
+        axes[1].barh(i, x.false_top - n_u, left=n_u, height=0.56, facecolor="white", edgecolor=COLOR["oxide"],
+                     lw=0.8)
         axes[1].text(x.false_top + 5, i, f"{int(x.false_top)}", va="center", ha="left", fontsize=8)
         rows.append(dict(model=m, oxide_calls=int(x.oxide_calls), u_share_calls=x.u_share_calls,
                          u_share_top_decile=x.u_share_top, precision_top_decile=x.precision_top,
@@ -490,10 +494,18 @@ def si_panel_d(cv, sens, y0):
 def si_panel_e(cv, sweeps, y0, x0=124.5, w=54.0):
     cv.head(x0 - 6.5, y0, "e", "Tight endpoint moved")
     sw = sweeps[(sweeps.arm == "reference") & (sweeps.population == "all") & (sweeps.metric == "daf")]
-    top = y0 + 13.4
-    h, gap = 12.2, 5.6
+    leg = cv.key(x0 + 1.0, y0 + 1.6, [Line2D([], [], lw=1.0, **MSTYLE[m]) for m in MODELS],
+                 [MNAME[m] for m in MODELS], ncol=2, handlelength=1.6, columnspacing=1.0, labelspacing=0.15)
+    leg = cv.key(x0 + 1.0, cv.below(leg, 0.5), [Line2D([], [], ls="none", marker="o", ms=2.8, color=INK),
+                                                 Line2D([], [], ls="none", marker="o", ms=2.8, mfc="white", mec=INK,
+                                                        mew=0.7)],
+                 ["interval excludes 0", "spans 0"], handlelength=0.8, columnspacing=1.0)
+    bottom, gap = y0 + 61.2, 5.6
+    top = cv.below(leg, 4.4)
+    h = (bottom - top - 2 * gap) / 3
     rows = []
-    names = {"count": "common count", "own_half": "own half", "coverage": "matched coverage"}
+    names = {"count": r"common count, $Y_\mathrm{T}/Y_\mathrm{L}$", "own_half": "own half, share of own calls",
+             "coverage": "matched coverage, tight coverage"}
     for i, rule in enumerate(("count", "own_half", "coverage")):
         ax = cv.ax(x0, top + i * (h + gap), w, h)
         ax.axhline(0, color=GREY, lw=0.6, ls=(0, (2, 2)), zorder=0)
@@ -515,8 +527,6 @@ def si_panel_e(cv, sweeps, y0, x0=124.5, w=54.0):
     ax.set_xlabel("tight endpoint")
     cv.text(x0 - 9.5, top + (3 * h + 2 * gap) / 2, "oxide − halide DAF gain", rotation=90, ha="center", va="center",
             fontsize=8.5)
-    cv.key(x0 + 1.0, y0 + 1.6, [Line2D([], [], lw=1.0, **MSTYLE[m]) for m in MODELS], [MNAME[m] for m in MODELS],
-           ncol=2, handlelength=1.6, columnspacing=1.0, labelspacing=0.15)
     return pd.DataFrame(rows)
 
 
