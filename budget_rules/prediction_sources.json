@@ -24,12 +24,12 @@
     },
     "m3gnet": {
       "figshare_file": null,
-      "note": "2023 Matbench Discovery M3GNet predictions that differ from the files of Figshare article 28187990; place the analysed copy in mt_uip/ (identified by the SHA-256 here and in DATA_MANIFEST.md)",
+      "note": "2023 Matbench Discovery M3GNet predictions that differ from the files of Figshare article 28187990; place the analysed copy in mt_uip/ (identified by the SHA-256 here)",
       "sha256": "8c4e136bf1b8e577973ba05dccafabda47dbc3b448b13ed6874484b25e028737"
     },
     "mace": {
       "figshare_file": null,
-      "note": "2023 Matbench Discovery MACE-MP-0 predictions that differ from the files of Figshare article 28187990; place the analysed copy in mt_uip/ (identified by the SHA-256 here and in DATA_MANIFEST.md)",
+      "note": "2023 Matbench Discovery MACE-MP-0 predictions that differ from the files of Figshare article 28187990; place the analysed copy in mt_uip/ (identified by the SHA-256 here)",
       "sha256": "d37eed9ec6a5ee0e9993de2009ee177e3bacffffb7f1dd922fc7d786a38753d2"
     }
   }

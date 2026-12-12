@@ -1,37 +1,19 @@
-# ignore large data + caches
-*.h5ad
-*.zarr
+# Python bytecode and caches
 __pycache__/
-.cache/
-*.tgz
-*.pt
-*.ckpt
-
-# Python bytecode and test caches
 *.pyc
 *.pyo
 .pytest_cache/
+.cache/
 
-# editor / OS junk
-.Rhistory
+# analysis outputs written by the commands in budget_rules/README.md
+budget_rules/results/
+budget_rules/tables/*.tex
+budget_rules/figures/*.pdf
+budget_rules/figures/*.png
+budget_rules/figures/source_data/
+
+# editor and OS files
 .DS_Store
-
-# LaTeX build junk (paper.pdf is intentionally tracked)
-*.aux
-*.out
-*.bbl
-*.blg
-*.fls
-*.fdb_latexmk
-*.run.xml
-*.synctex.gz
-*.log
-
-# HuggingFace / download caches
-.huggingface/
-hf_cache/
-huggingface_hub/
-datasets_cache/
 
 # local tool state
 .omc/
