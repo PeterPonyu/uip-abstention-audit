@@ -1,6 +1,6 @@
 MIT License
 
-Copyright (c) 2026 ZeyuFu
+Copyright (c) 2026 Zeyu Fu
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -22,13 +22,13 @@ SOFTWARE.
 
 ---
 
-NOTE ON DATA LICENSING (the MIT license above covers this repository's CODE only):
+NOTE ON DATA LICENSING (the MIT license above covers this repository's code only):
 
-The input data are NOT part of this repository and are NOT covered by this
-license. All experiments consume frozen Matbench Discovery model predictions and
-the WBM summary (ground truth), downloaded from the project's public Figshare
-mirror (https://matbench-discovery.materialsproject.org/). Those artifacts carry
-the Matbench Discovery / Materials Project upstream licenses and terms; reusers
-must obtain them from the upstream source (see DATA_MANIFEST.md for exact files
-and SHA-256 checksums) and comply with the upstream license. No third-party data
-are redistributed here.
+The input data are not part of this repository and are not covered by this
+license. The analysis reads published Matbench Discovery model predictions and
+the WBM summary from the project's public Figshare records
+(https://matbench-discovery.materialsproject.org/). Those files carry the
+Matbench Discovery and Materials Project licenses and terms; reusers obtain them
+from the upstream source (budget_rules/prediction_sources.json and
+budget_rules/roster_sources.json list the exact files and SHA-256 checksums).
+No third-party data are redistributed here.

@@ -17,7 +17,7 @@ one run_analysis.py expects:
     mt_uip_roster25/<record>_pred.csv          (the 32 records of roster.json)
 
 File ids and digests: prediction_sources.json (WBM summary and reference models) and
-../results_expansion_2026-07-13/ROSTER25_DATA_MANIFEST.json (roster).
+roster_sources.json (roster).
 """
 from __future__ import annotations
 
@@ -31,7 +31,7 @@ from pathlib import Path
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-MANIFEST = HERE.parent / "results_expansion_2026-07-13" / "ROSTER25_DATA_MANIFEST.json"
+ROSTER_SOURCES = HERE / "roster_sources.json"
 SOURCES = HERE / "prediction_sources.json"
 URL = "https://ndownloader.figshare.com/files/{}"
 
@@ -98,13 +98,13 @@ def main():
             download(s["figshare_file"], s["md5"], raw)
             ok &= convert(raw, s["column"], out, s["sha256"], order)
     if a.only in (None, "roster"):
-        manifest = json.loads(MANIFEST.read_text())["models"]
+        manifest = json.loads(ROSTER_SOURCES.read_text())["models"]
         roster = json.loads((HERE / "roster.json").read_text())
         for name in roster["MP_arm"]["models"] + roster["OMat_arm"]["models"]:
             m = manifest[name]
             raw = root / "mt_uip_roster25/_raw" / f"{name}.csv.gz"
-            download(m["figshare_id"], m["supplied_md5"], raw)
-            ok &= convert(raw, m["pred_col"], root / "mt_uip_roster25" / f"{name}_pred.csv", m["out_sha256"])
+            download(m["figshare_file"], m["md5"], raw)
+            ok &= convert(raw, m["column"], root / "mt_uip_roster25" / f"{name}_pred.csv", m["sha256"])
     return 0 if ok else 1
 
 

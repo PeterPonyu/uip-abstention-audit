@@ -12,15 +12,10 @@ from pathlib import Path, PurePosixPath
 
 REPO = Path(__file__).resolve().parent.parent
 ALLOWLIST = REPO / "PUBLIC_RELEASE_FILES.txt"
-VERSION = "0.5.1"
+VERSION = "0.5.2"
 TEXT_SUFFIXES = {".cff", ".json", ".md", ".py", ".R", ".sh", ".tex", ".txt", ".bib", ".bbl", ""}
 FORBIDDEN_PATH_PARTS = {"_archive", "archive", "notes"}
 FORBIDDEN_CONTENT = re.compile(r"/home/[a-z]|/Users/[a-z]|\bTODO\b|\bFIXME\b", re.IGNORECASE)
-PATH_REPLACEMENTS = {
-    "/home/zeyufu/Desktop/ml-reliability-research/materials-mlip-research": "$REPO_ROOT",
-    "/home/zeyufu/Desktop/ml-reliability-research/reliability-commons": "$VENDORED_RELMETRICS",
-    "/home/zeyufu": "$HOME",
-}
 CONTENT_EXEMPT = {"tools/build_release.py"}  # the scanner definitions contain the patterns themselves
 
 
@@ -56,8 +51,6 @@ def normalized_bytes(relative: str, source: Path) -> bytes:
         return source.read_bytes()
     text = source.read_text(encoding="utf-8")
     if source.suffix == ".json":
-        for old, new in PATH_REPLACEMENTS.items():
-            text = text.replace(old, new)
         json.loads(text)
     if relative not in CONTENT_EXEMPT:
         match = FORBIDDEN_CONTENT.search(text)

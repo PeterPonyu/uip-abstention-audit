@@ -48,8 +48,8 @@ python fetch_predictions.py --data-root ~/mbd
 The WBM summary, the CHGNet and Orb reference files and all 32 roster files are rebuilt byte for byte.
 The M3GNet and MACE reference files come from an earlier Matbench Discovery release whose values differ
 from the current Figshare files. Place those copies in `mt_uip/` and the script confirms their
-SHA-256. File ids and digests are listed in `prediction_sources.json` and
-`../results_expansion_2026-07-13/ROSTER25_DATA_MANIFEST.json`.
+SHA-256. File ids and digests are listed in `prediction_sources.json` (WBM summary and reference sets) and
+`roster_sources.json` (the 32 further sets).
 
 ## Run
 
@@ -67,8 +67,8 @@ python figures/make_graphical_abstract.py --out figures
 The first command takes about 2 min with 20 worker processes on a 24-thread processor
 (`--workers` sets the number). `secondary/` holds six tables of secondary analyses (within-oxide
 partitions, error tails, test-half calibration, temporal holdout and allocation, model attribution).
-These are exported from the analysis records in `research/` and `results_expansion_*/` and are not
-recomputed here.
+They are not recomputed here; the scripts that produced them are archived with version 0.5.0
+(<https://doi.org/10.5281/zenodo.25059482>).
 They are part of the Figshare deposit below. The graphical abstract is exported with Inkscape 1.4.
 
 ## Outputs

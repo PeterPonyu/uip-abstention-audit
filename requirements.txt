@@ -1,20 +1,10 @@
-# Python dependencies of the analysis code (Python 3.13), pinned to the versions of the environment
-# that produced the records in research/ and results_expansion_*/.
+# Python dependencies of budget_rules/ and the unit tests (Python 3.13).
 numpy==2.2.6
 pandas==2.3.3
-scikit-learn==1.8.0
-scipy==1.17.1
+scipy==1.16.3
 matplotlib==3.10.8
-openpyxl==3.1.5      # budget_rules figure source-data workbooks
-pytest>=8            # tests/ (unit tests, including tests/test_budget_rules.py)
+openpyxl==3.1.5      # figure source-data workbooks
+pytest>=8            # tests/
 
-# budget_rules/ needs numpy, pandas, scipy (kendalltau in summarise.py), matplotlib and openpyxl.
-# The article's run used Python 3.13.5, NumPy 2.2.6, pandas 2.3.3, SciPy 1.16.3, matplotlib 3.10.8
-# and openpyxl 3.1.5; the graphical abstract is exported with Inkscape 1.4.
-
-# relmetrics/ (BH-FDR and Holm helpers, provenance stamps) is vendored at the repository root under
-# the MIT license (see relmetrics/VENDORED_FROM.md) and needs no install step.
-
-# Optional, not needed for the result records, budget_rules/ or the unit tests:
-#   matbench-discovery   # fetch_data.sh: WBM initial structures and MP computed structure entries
-#   pymatgen             # full (non-mocked) run of mt29_hull_recompute_validation.py
+# The article's run used Python 3.13.5 with these versions; the graphical abstract is exported with
+# Inkscape 1.4.

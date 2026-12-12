@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this software, please cite this release."
 title: "Analysis code for: Candidate-budget rules decide which chemistry gains most from abstention in machine-learning crystal stability screening"
 abstract: >-
-  Code and analysis records for chemistry-stratified selective abstention with universal
+  Code for chemistry-stratified selective abstention with universal
   machine-learning interatomic potentials in Matbench Discovery crystal stability screening.
   budget_rules/ scores three candidate-budget rules (common count, matched coverage, own half)
   with paired prototype-blocked bootstrap intervals and writes the article's tables and figures.
@@ -13,9 +13,9 @@ authors:
     email: "fuzeyu09@gmail.com"
     orcid: "https://orcid.org/0009-0001-8329-0108"
     affiliation: "State Key Laboratory of Trauma and Chemical Poisoning, Institute of Combined Injury, Army Medical University, Chongqing, China"
-version: "0.5.1"
-doi: 10.5281/zenodo.25077459
-date-released: "2026-12-11"
+version: "0.5.2"
+doi: 10.5281/zenodo.25126671
+date-released: "2026-12-12"
 repository-code: "https://github.com/PeterPonyu/uip-abstention-audit"
 license: MIT
 keywords:
@@ -28,8 +28,8 @@ keywords:
   - prototype-blocked bootstrap
 identifiers:
   - type: doi
-    value: 10.5281/zenodo.25077459
-    description: "Version 0.5.1"
+    value: 10.5281/zenodo.25126671
+    description: "Version 0.5.2"
   - type: doi
     value: 10.5281/zenodo.21130294
     description: "Concept DOI (all versions)"
