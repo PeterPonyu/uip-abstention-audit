@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>UIP abstention audit · code</title>
-  <meta name="description" content="Analysis code for chemistry-stratified selective abstention with universal machine-learning interatomic potentials in Matbench Discovery crystal stability screening.">
+  <title>Candidate-budget rules for abstention · code</title>
+  <meta name="description" content="Analysis code for candidate-budget rules in chemistry-stratified selective abstention with universal machine-learning interatomic potentials in Matbench Discovery crystal stability screening.">
   <meta name="robots" content="noindex, follow">
   <link rel="canonical" href="https://peterponyu.github.io/uip-abstention-audit/">
   <link rel="stylesheet" href="/uip-abstention-audit/landing.css">
@@ -13,7 +13,7 @@
   <header class="uip-rail">
     <a class="uip-mark" href="/uip-abstention-audit/">
       <span class="uip-mark-box" aria-hidden="true"></span>
-      UIP abstention audit
+      Candidate-budget rules
     </a>
     <nav class="uip-nav" aria-label="Links">
       <a href="https://peterponyu.github.io/">Homepage</a>
@@ -23,29 +23,26 @@
 
   <main class="uip-panel">
     <p class="uip-kicker">Analysis code</p>
-    <h1>UIP abstention audit</h1>
+    <h1>Candidate-budget rules for abstention in crystal stability screening</h1>
     <p>
       The repository
       <a href="https://github.com/PeterPonyu/uip-abstention-audit">PeterPonyu/uip-abstention-audit</a>
-      holds analysis code for chemistry-stratified selective abstention with universal
+      holds the analysis code for chemistry-stratified selective abstention with universal
       machine-learning interatomic potentials (UIPs) in Matbench Discovery crystal stability
-      screening. It reads published prediction tables and runs on a CPU; no model is trained and
-      no density-functional-theory calculation is run.
+      screening. It uses published prediction tables and runs on a CPU.
     </p>
     <ul>
-      <li><code>budget_rules/</code>: candidate-budget rules for abstention in each chemistry, with paired prototype-blocked bootstrap intervals</li>
-      <li><code>research/</code> and <code>results_expansion_*/</code>: scripts and records of matched-yield abstention analyses</li>
-      <li><code>tests/</code> and <code>smoke_test.sh</code>: unit tests and a smoke test that needs no external data</li>
+      <li><code>budget_rules/</code>: three candidate-budget rules for abstention in each chemistry, with paired prototype-blocked bootstrap intervals</li>
+      <li><code>tests/</code>: unit tests</li>
     </ul>
 
     <h2>Install and test</h2>
     <pre>python -m pip install -r requirements.txt
-bash smoke_test.sh
-python -m pytest tests/test_*.py</pre>
+python -m pytest tests/</pre>
     <p class="mute">
-      The input prediction tables are public Matbench Discovery files and are not redistributed.
-      <code>budget_rules/fetch_predictions.py</code> downloads them, and <code>DATA_MANIFEST.md</code>
-      lists them with their SHA-256.
+      The input prediction tables are public Matbench Discovery files;
+      <code>budget_rules/fetch_predictions.py</code> downloads them, and
+      <code>budget_rules/README.md</code> gives the analysis commands.
     </p>
 
     <h2>Archive</h2>
