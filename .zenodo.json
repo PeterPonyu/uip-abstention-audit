@@ -1,6 +1,6 @@
 {
   "title": "Analysis code for: Candidate-budget rules decide which chemistry gains most from abstention in machine-learning crystal stability screening",
-  "description": "Code of the article 'Candidate-budget rules decide which chemistry gains most from abstention in machine-learning crystal stability screening'. budget_rules/ scores three candidate-budget rules (common count, matched coverage, own half) in six anion-priority chemistries for 36 Matbench Discovery prediction sets with paired prototype-blocked bootstrap intervals, and writes the article's tables and figures. Result tables and figure source data: https://doi.org/10.6084/m9.figshare.35276839.v2. The scripts behind the secondary tables are archived with version 0.5.0 (https://doi.org/10.5281/zenodo.25059482). External Matbench Discovery prediction files are not redistributed; fetch_predictions.py downloads them by Figshare file id.",
+  "description": "Code of the article 'Candidate-budget rules decide which chemistry gains most from abstention in machine-learning crystal stability screening'. budget_rules/ scores three candidate-budget rules (common count, matched coverage, own half) in six anion-priority chemistries for 36 Matbench Discovery prediction sets with paired prototype-blocked bootstrap intervals, and writes the article's tables and figures. Result tables and figure source data: https://doi.org/10.6084/m9.figshare.35276839.v3. Version 0.5.0 (https://doi.org/10.5281/zenodo.25059482) also holds the scripts and result records of the six secondary analyses. fetch_predictions.py downloads the Matbench Discovery prediction files by Figshare file id.",
   "upload_type": "software",
   "access_right": "open",
   "license": "MIT",
@@ -29,7 +29,7 @@
     },
     {
       "relation": "isSupplementedBy",
-      "identifier": "10.6084/m9.figshare.35276839.v2",
+      "identifier": "10.6084/m9.figshare.35276839.v3",
       "resource_type": "dataset"
     },
     {
@@ -37,6 +37,5 @@
       "identifier": "10.5281/zenodo.21130294",
       "resource_type": "software"
     }
-  ],
-  "notes": "Release corresponding to Git tag v0.5.2. Concept DOI: 10.5281/zenodo.21130294. Version DOI: 10.5281/zenodo.25126671."
+  ]
 }

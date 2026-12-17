@@ -34,5 +34,5 @@ identifiers:
     value: 10.5281/zenodo.21130294
     description: "Concept DOI (all versions)"
   - type: doi
-    value: 10.6084/m9.figshare.35276839.v2
+    value: 10.6084/m9.figshare.35276839.v3
     description: "Result tables and figure source data (Figshare)"
