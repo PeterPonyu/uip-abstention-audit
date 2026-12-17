@@ -153,7 +153,7 @@ def panel_d(cv, sub: pd.DataFrame):
 
 
 def panel_e(cv, tail: pd.DataFrame):
-    cv.head(0, 138, "e", "Largest-error oxide row")
+    cv.head(0, 138, "e", "Largest-error oxide prediction")
     t = tail.set_index("model").loc[MODELS]
     top, h = 146, 22
     a1 = cv.ax(15, top, 20, h)
@@ -179,7 +179,7 @@ def panel_e(cv, tail: pd.DataFrame):
     a2.set_xticklabels(["0.1", "1"])
     a2.set_xlabel("RMSE (eV atom$^{-1}$)")
     cv.key(42, 141.2, [Line2D([], [], ls="none", marker="s", ms=4.6, mfc="white", mec=INK, mew=0.9),
-                       Line2D([], [], ls="none", marker="o", ms=2.4, color=INK)], ["all rows", "row removed"],
+                       Line2D([], [], ls="none", marker="o", ms=2.4, color=INK)], ["all predictions", "prediction removed"],
            handlelength=0.8, columnspacing=0.6)
     return t.reset_index()[["model", "share_of_sse_in_top1", "rmse_all", "rmse_drop_worst1_row"]]
 
